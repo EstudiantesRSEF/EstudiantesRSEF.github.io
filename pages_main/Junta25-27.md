@@ -10,7 +10,7 @@ permalink: /junta-de-gobierno/
 
 <div class="row">
   <div class="col s12 m4">
-    <img data-caption="Logo de Estudiantes RSEF." width="100%" src="{{ site.url }}/img/logos/gdee-rsef.png">
+    <img data-caption="Logo de Estudiantes RSEF." width="100%" src="/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png">
   </div>
     <div class="col s12 m6 offset-m1">
       <p>La Junta de Gobierno es el órgano administrativo y ejecutivo del Grupo de Estudiantes de la RSEF, y está actualmente compuesta por {{ item.nmiembros }} miembros.</p>

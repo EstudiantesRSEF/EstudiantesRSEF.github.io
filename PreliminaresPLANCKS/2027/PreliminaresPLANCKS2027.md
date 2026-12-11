@@ -150,15 +150,15 @@ permalink: /PreliminaresPLANCKS2027/
           <iframe id="content-mobile" src="/PreliminaresPLANCKS/2027/MapaCarrera/universities_map_mobile.html" class="scalable-iframe" style="border:none; width: 100%"></iframe> 
       </div> 
       <!-- Carrera  -->
-		<!--<h3>¡Sigue la carrera de inscripciones!</h3>-->
+		<h3>¡Sigue la carrera de inscripciones!</h3>
 
-<!--<div class="iframe-responsive-wrapper">
+<div class="iframe-responsive-wrapper">
      <iframe 
         src="/PreliminaresPLANCKS/2027/MapaCarrera/carrera.html" 
         loading="lazy"
         class="carrera-iframe">
      </iframe>
-</div>-->
+</div>
 
 <style>
   /* Contenedor: maneja el desbordamiento (scroll) */
@@ -175,7 +175,7 @@ permalink: /PreliminaresPLANCKS2027/
   .carrera-iframe {
       width: 100%;
       min-width: 800px; 
-      height: 500px;
+      height: 700px;
       border: none; 
       display: block;
   }
@@ -183,7 +183,8 @@ permalink: /PreliminaresPLANCKS2027/
   /* Ajustes específicos para móviles */
   @media (max-width: 600px) {
       .carrera-iframe {
-          height: 400px; /* Ajusta la altura en pantallas pequeñas */
+          height: 800px !important; /* Ajusta la altura en pantallas pequeñas */
+          min-height: 800px
       }
   }
 </style>
@@ -504,11 +505,11 @@ permalink: /PreliminaresPLANCKS2027/
               <p align="center">Eric Jiménez Zurera - Vicepresidente</p>
               <p align="center">José Daniel Randazzo - Redes </p>
               <p align="center">Emma Rebollar Cuenca - Redes y Grafismos </p>
-              <p align="center">Rodrigo Hoyuelos Manso - Web </p>
-              <p align="center">Miryam Suárez Delgado - Web </p>
+              <p align="center">Miryam Suárez Delgado - Coordinación Web </p>
               <p align="center">Óscar Naranjo López - Web </p>
               <p align="center">Nilo Muñiz Martínez - Web </p>
               <p align="center">Juan de Frutos Jiménez - Web </p>
+              <p align="center">Rodrigo Hoyuelos Manso - Web </p>
               <p align="center">Adrián Ocaña  González - Logística</p>
               <p align="center">Álvaro Serrano Ruiz - Logística</p>
               <p align="center">Irene Prohens Peteracova - Logística</p>
