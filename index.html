@@ -62,56 +62,48 @@ description: El Grupo de Estudiantes de la RSEF reúne a estudiantes de física 
       </div>
     </section>
 <!-- EVENT SECTION -->
-  <div class="section">
-    <h3>
-      Nuestros eventos
-    </h3>
-    <p>
+  <section class="section home-events" aria-labelledby="home-events-title">
+    <h3 id="home-events-title">Nuestros eventos</h3>
+    <p class="home-events__intro">
       El Grupo de Estudiantes de la RSEF organiza actividades para estudiantes de física españoles y les ofrece la posibilidad de participar en todos los eventos abiertos a miembros de IAPS. ¿Que cuáles son esos eventos, preguntas? ¡Echa un vistazo!
     </p>
-      <div class="row">
-        <div class="col s12 m7">
-          <ul class="slider" id="foto-eventi">
-            <ul class="slides">
-              {% assign loopindex = 0 %}
-              {% assign array = site.events | reverse %}
-              {% for event in array %}
-                {% if event.categories contains "eventos-nacionales" or "eventos-internacionales" or "eventoespecial" %}
-                  <li href="{{ event.site }}">
-                    <a href="{{ event.site }}">
-                      <img src="{{ event.cover }}" alt="{{ event.title }}">
-                    </a>
-                    <div class="caption left-align">
-		      {% if event.shorttitle %}
-                    	<h4>{{ event.shorttitle }}</h4>
-		      {% else %}
-                    	<h4>{{ event.title }}</h4>
-		      {% endif %}
-		      {% if event.hidedataincover == "Yes" %}
-		      {% else %}
-                    	<p class="white-text">
-				{{ event.place }},
-                        	<br>
-                        	{{ event.startingdate | date: '%b %Y' }}
-                        </p>
-		      {% endif %}
-                    </div>
-                  </li>
-                  {% assign loopindex = loopindex | plus: 1%}
-                {% endif %}
-<!-- NUMBER OF SLIDES ON INDEX -->
-                {% if loopindex == 4 %}
-                  {% break %}
-                {% endif %}
-              {% endfor %}
-            </ul>
-          </ul>
-        </div>
-        <div class="col s12 m5">
-		      {% include eventos-pagina-principal.html %}
-        </div>
+    <div class="home-events__showcase">
+      <div class="slider" id="foto-eventi" aria-label="Eventos destacados">
+        <ul class="slides">
+          {% assign loopindex = 0 %}
+          {% assign array = site.events | reverse %}
+          {% for event in array %}
+            {% if event.categories contains "eventos-nacionales" or "eventos-internacionales" or "eventoespecial" %}
+              <li>
+                <a class="home-events__image-link" href="{{ event.site }}">
+                  <img src="{{ event.cover }}" alt="{{ event.title }}">
+                </a>
+                <div class="home-events__caption">
+                  {% if event.shorttitle %}
+                    <h4>{{ event.shorttitle }}</h4>
+                  {% else %}
+                    <h4>{{ event.title }}</h4>
+                  {% endif %}
+                  {% if event.hidedataincover != "Yes" %}
+                    <p class="white-text">
+                      {{ event.place }},
+                      <br>
+                      {{ event.startingdate | date: '%b %Y' }}
+                    </p>
+                  {% endif %}
+                </div>
+              </li>
+              {% assign loopindex = loopindex | plus: 1 %}
+            {% endif %}
+            {% if loopindex == 4 %}
+              {% break %}
+            {% endif %}
+          {% endfor %}
+        </ul>
       </div>
     </div>
+    {% include eventos-pagina-principal.html %}
+  </section>
 <!-- END OF EVENT SECTION -->
 <!-- NEWS SECTION -->
 <!--    <div class="row">

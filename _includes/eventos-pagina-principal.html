@@ -1,27 +1,34 @@
 {% assign neventi = 0 %}
-<ul class="collection with-header" id="index-collection-eventi">
-    <li class="collection-header"><span>Próximos eventos</span></li>
+<section class="upcoming-events" aria-labelledby="upcoming-events-title">
+  <h4 class="upcoming-events__heading" id="upcoming-events-title">Próximos eventos</h4>
+  <ul class="upcoming-events__list">
     {% for event in site.events %}
-        {% if neventi < 5 %}
-            {% if event.date > site.time %}
-                <a class="collection-item modal-trigger aisf-text text-darken-2" href="#{{ event.id | remove: "/"}}-modal">
-                    <div>
-                        {{ event.title }}
-                        <br>
-                        <div class="crimson-text">
-                           {{ event.date | date: '%d %b' }}
-                           {% if event.categories contains "eventos-nacionales" %}
-                           - {{ event.CL }}
-                           {% endif %}
-                           {% if event.categories contains "eventos-internacionales" %}
-                           - {{ event.place }}
-                           {% endif %}
-                        </div> 
-                    </div>
-                </a>
-                {% assign neventi = neventi | plus: 1 %}
-            {% endif %}
+      {% if neventi < 5 %}
+        {% if event.date > site.time %}
+          <li class="upcoming-events__item">
+            <a class="upcoming-events__link modal-trigger" href="#{{ event.id | remove: "/" }}-modal">
+              <time class="upcoming-events__date" datetime="{{ event.date | date: '%Y-%m-%d' }}">
+                <span class="upcoming-events__day">{{ event.date | date: '%d' }}</span>
+                <span class="upcoming-events__month">{{ event.date | date: '%b' }}</span>
+              </time>
+              <span class="upcoming-events__details">
+                <span class="upcoming-events__title">{{ event.title }}</span>
+                <span class="upcoming-events__meta">
+                  {% if event.categories contains "eventos-nacionales" %}
+                    {{ event.CL }}
+                  {% endif %}
+                  {% if event.categories contains "eventos-internacionales" %}
+                    {% if event.categories contains "eventos-nacionales" %} · {% endif %}
+                    {{ event.place }}
+                  {% endif %}
+                </span>
+              </span>
+              <span class="upcoming-events__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </li>
+          {% assign neventi = neventi | plus: 1 %}
         {% endif %}
-   {% endfor %}
- </ul>
-
+      {% endif %}
+    {% endfor %}
+  </ul>
+</section>
