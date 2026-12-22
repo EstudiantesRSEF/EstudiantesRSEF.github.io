@@ -1,8 +1,12 @@
-{% for event in site.events %}{% if event.date > site.time %}
+{% assign today_key = site.time | date: "%Y%m%d" | plus: 0 %}
+{% for event in site.events %}
+{% assign event_start_date = event.startingdate | default: event.date %}
+{% assign event_date_key = event_start_date | date: "%Y%m%d" | plus: 0 %}
+{% if event_date_key >= today_key %}
 <div id="{{ event.id | remove: "/" }}-modal" class="modal">
   <div class="modal-content">
     <h4>{{ event.title }}</h4>
-    <div class="row">{% if event.CL %}<div class="chip">{{ event.CL }}</div>{% endif %}{% if event.date %}<div class="chip">{{ event.date | date: '%d %b %Y' }}</div>{% endif %}
+    <div class="row">{% if event.CL %}<div class="chip">{{ event.CL }}</div>{% endif %}{% if event_start_date %}<div class="chip">{{ event_start_date | date: '%d %b %Y' }}</div>{% endif %}
       <div class="right">
       {% if event.facebook %}<a href="{{ event.facebook }}"><i class="fa fa-lg fa-facebook-square" aria-hidden="true"></i></a>{% endif %}
       {% if event.poster %}<a href="{{ event.poster }}"><i class="fa fa-lg fa-picture-o"></i></a>{% endif %}

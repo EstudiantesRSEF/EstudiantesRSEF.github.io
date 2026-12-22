@@ -1,15 +1,18 @@
 {% assign neventi = 0 %}
+{% assign today_key = site.time | date: "%Y%m%d" | plus: 0 %}
 <section class="upcoming-events" aria-labelledby="upcoming-events-title">
   <h4 class="upcoming-events__heading" id="upcoming-events-title">Próximos eventos</h4>
   <ul class="upcoming-events__list">
     {% for event in site.events %}
+      {% assign event_start_date = event.startingdate | default: event.date %}
+      {% assign event_date_key = event_start_date | date: "%Y%m%d" | plus: 0 %}
       {% if neventi < 5 %}
-        {% if event.date > site.time %}
+        {% if event_date_key >= today_key %}
           <li class="upcoming-events__item">
             <a class="upcoming-events__link modal-trigger" href="#{{ event.id | remove: "/" }}-modal">
-              <time class="upcoming-events__date" datetime="{{ event.date | date: '%Y-%m-%d' }}">
-                <span class="upcoming-events__day">{{ event.date | date: '%d' }}</span>
-                <span class="upcoming-events__month">{{ event.date | date: '%b' }}</span>
+              <time class="upcoming-events__date" datetime="{{ event_start_date | date: '%Y-%m-%d' }}">
+                <span class="upcoming-events__day">{{ event_start_date | date: '%d' }}</span>
+                <span class="upcoming-events__month">{{ event_start_date | date: '%b' }}</span>
               </time>
               <span class="upcoming-events__details">
                 <span class="upcoming-events__title">{{ event.title }}</span>
