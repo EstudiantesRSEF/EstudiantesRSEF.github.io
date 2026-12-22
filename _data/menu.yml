@@ -6,12 +6,12 @@
       url: /junta-de-gobierno/
     - text: Documentos
       url: /documentos/
+    - text: Delegaciones
+      url: /delegaciones/
  - text: <strong>Oportunidades</strong>
    subitems:
      - text: Eventos
        url: /eventos/
-     - text: Delegaciones
-       url: /delegaciones/
      - text: ¡Colabora!
        url: /colabora/
      - text: Internships Database
