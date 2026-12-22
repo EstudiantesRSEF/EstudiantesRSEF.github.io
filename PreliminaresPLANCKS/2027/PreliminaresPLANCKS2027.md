@@ -53,15 +53,15 @@ permalink: /PreliminaresPLANCKS2027/
           <a href="#inscripcion-modal" id="inscripcion-button" class="collection-item modal-trigger btn-rounded plancks27-color" style="margin: 0 10px;"><i class="material-icons" style="padding-right: 8px;">create</i><strong>Inscríbete</strong></a>
         </div>
       </div>
-      <!-- <!-- SOLUCIONES 
+      <!-- SOLUCIONES -->
       <hr>
       <p style="text-align: justify;">¡Ya están aquí las soluciones de las Preliminares de PLANCKS 2027! ¿Cómo os ha ido? Consultad las soluciones completas en el siguiente enlace:</p>
       <h2 style="text-align: center;">
       <h2 style="text-align: center;">
         <a href="/PreliminaresPLANCKS/2027/Soluciones_PrelisPLANCK2026.pdf" target="_blank"><span><strong>SOLUCIONES DE LOS PROBLEMAS</strong></span></a>
       </h2>
-      <hr>     -->
-       <!-- <!-- CLASIFICACIÓN 
+      <hr>     
+      <!--CLASIFICACIÓN -->
       <hr>
       <p style="text-align: justify;">Tras vuestro gran trabajo, ¡ya están disponibles las clasificiaciones de este año! Haciendo click en el siguiente botón y poniendo el DNI de vuestro capitán/na vereis el desglose de las puntuaciones</p>
       <div class="section" style="display: flex; flex-direction: column; justify-content: space-between">
@@ -69,7 +69,7 @@ permalink: /PreliminaresPLANCKS2027/
           <a href="https://estudiantes.rsef.es/PreliminaresPLANCKS/2027/puntuaciones.html" id="info-clasif" class="collection-item modal-trigger btn-rounded plancks27-color"><i class="material-icons" style="padding-right: 8px;">info</i><strong>Clasificación</strong></a>
         </div>
       </div>
-      <hr>   -->
+      <hr>  
         <!-- COUNTDOWN -->
        <div class="row" style="margin-bottom: -10px">  
         <p style="text-align: justify;">Las inscripciones para las Preliminares de PLANCKS 2027 se cerrarán en...</p>

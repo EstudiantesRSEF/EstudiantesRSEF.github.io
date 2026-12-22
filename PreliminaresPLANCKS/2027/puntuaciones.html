@@ -1,310 +1,313 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Consulta de Resultados</title>
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
-            color: white;
-            text-align: center;
-            padding: 50px;
-        }
-
-        h2 {
-            font-size: 24px;
-            margin-bottom: 20px;
-        }
-
-        input[type="text"] {
-            padding: 10px;
-            width: 300px;
-            font-size: 18px;
-            border-radius: 5px;
-            border: none;
-            margin-bottom: 20px;
-        }
-
-        button {
-            padding: 10px 20px;
-            background-color: #2575fc;
-            border: none;
-            border-radius: 5px;
-            color: white;
-            font-size: 18px;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-
-        button:hover {
-            background-color: #6a11cb;
-        }
-
-        table {
-            margin-top: 20px;
-            border-collapse: collapse;
-            width: 80%;
-            margin-left: auto;
-            margin-right: auto;
-            background-color: rgba(0, 0, 0, 0.7);
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        th, td {
-            padding: 12px 20px;
-            text-align: center;
-        }
-
-        th {
-            background-color: #2575fc;
-            color: white;
-            font-weight: bold;
-        }
-
-        td {
-            background-color: #1a2a6c;
-        }
-
-        .bold-left-align {
-            font-weight: bold;
-            text-align: left;
-        }
-
-        .message {
-            font-size: 18px;
-            margin-top: 20px;
-            color: #ff5252;
-        }
-    </style>
-    
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Consulta de Resultados · Preliminares Plancks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--granate:#7a1c12;--azul:#3d6a9c;--naranja:#c8601a;--crema:#fff8e7;--verde:#8ed968;--selva:#0f3d22;--tinta:#2b1a10}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Poppins',Arial,sans-serif;color:var(--tinta);min-height:100vh;text-align:center;overflow-x:hidden;
+  background:var(--selva)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 50% 25%,#b4ee8f 0,var(--verde) 35%,#3f9a45 70%,var(--selva) 100%)}
+.greca{position:relative;z-index:3;height:48px;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='48'><path d='M0 38H12V8H44V30H26V20H34' transform='translate(2 2)' fill='none' stroke='%237a1c12' stroke-width='7'/><path d='M0 38H12V8H44V30H26V20H34M44 30L64 38M0 38' fill='none' stroke='%233d6a9c' stroke-width='7'/></svg>") repeat-x;background-color:#8ed968;border-block:3px solid var(--granate)}
+main{position:relative;z-index:2;max-width:640px;margin:0 auto;padding:28px 18px 60px;min-height:calc(100vh - 96px)}
+.logo{width:min(230px,62vw);filter:drop-shadow(0 8px 8px #0004);animation:mecer 6s ease-in-out infinite;transform-origin:50% 100%}
+h1{font-family:'Lilita One','Arial Black',sans-serif;font-weight:400;font-size:clamp(34px,8vw,50px);color:var(--granate);
+  text-shadow:2px 2px 0 var(--crema),4px 4px 0 #0002;line-height:1.1;margin:4px 0 20px}
+.tarjeta{background:var(--crema);border:4px solid var(--granate);border-radius:22px;box-shadow:0 0 0 5px var(--naranja),0 18px 40px #0005;padding:26px 20px}
+label{display:block;font-weight:700;font-size:18px;margin-bottom:14px}
+form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+input{flex:1 1 230px;min-width:0;font:600 20px 'Poppins',Arial,sans-serif;letter-spacing:2px;text-align:center;text-transform:uppercase;
+  padding:13px;border:3px solid var(--azul);border-radius:12px;background:#fff;color:var(--tinta)}
+input::placeholder{text-transform:none;letter-spacing:0;font-weight:400;color:#8a7a6c}
+button{font:400 21px 'Lilita One','Arial Black',sans-serif;letter-spacing:1px;color:#fff;background:var(--granate);border:0;border-radius:12px;
+  padding:13px 28px;cursor:pointer;box-shadow:0 5px 0 #43100a;transition:transform .15s,background .2s}
+button:hover{background:var(--naranja);transform:translateY(-2px)}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #43100a}
+input:focus-visible,button:focus-visible{outline:4px solid var(--naranja);outline-offset:3px}
+#output:not(:empty){margin-top:30px;animation:brotar .5s ease-out}
+.error{color:var(--granate);font-weight:700}
+h2{font-family:'Lilita One','Arial Black',sans-serif;font-weight:400;font-size:28px;color:var(--selva);overflow-wrap:anywhere;margin-bottom:16px}
+.resumen{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.dato{border-radius:14px;padding:12px;color:#fff;background:var(--azul)}
+.dato+.dato{background:var(--naranja)}
+.dato b{display:block;font:400 38px 'Lilita One','Arial Black',sans-serif;text-shadow:2px 2px 0 #0004}
+.dato span{font-weight:600;font-size:14px}
+table{width:100%;border-collapse:collapse}
+caption{position:absolute;left:-9999px}
+th,td{padding:9px 6px;border-bottom:2px dashed #7a1c1233;text-align:left}
+thead th{color:var(--granate);font-size:14px}
+tbody th{font-weight:600;white-space:nowrap}
+td.num{font-weight:700;text-align:right;width:52px}
+td.barra{width:55%}
+.pista{height:14px;background:#2f8f3e22;border-radius:9px;overflow:hidden}
+.pista i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#1b6b34,#76c655);animation:crecer .9s ease-out both}
+.hojas{position:fixed;z-index:1;width:clamp(130px,26vw,360px);pointer-events:none}
+.hojas svg{display:block;width:100%;overflow:visible;animation:mecer 7s ease-in-out infinite;transform-origin:0 0}
+.h1{top:44px;left:0}.h2{top:44px;right:0;transform:scaleX(-1)}.h3{bottom:0;left:0;transform:scaleY(-1)}.h4{bottom:0;right:0;transform:scale(-1)}
+.luz{position:fixed;z-index:1;width:6px;height:6px;border-radius:50%;background:#fff6a8;box-shadow:0 0 12px 4px #ffe96b;pointer-events:none;animation:volar 9s ease-in-out infinite alternate}
+@keyframes mecer{50%{rotate:3deg}}
+@keyframes brotar{from{opacity:0;transform:translateY(20px) scale(.96)}}
+@keyframes crecer{from{width:0}}
+@keyframes volar{0%{opacity:0}50%{opacity:1}100%{opacity:.2;transform:translate(50px,-90px)}}
+@media(max-width:600px){.hojas{opacity:.75}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.luz{display:none}}
+</style>
 </head>
 <body>
-    <h2>Introduce el DNI del capitán/na del equipo:</h2>
-    <input type="text" id="userInput" placeholder="Escribe aquí...">
-    <button onclick="processInput()">Consulta</button>
-    
-    <p id="output"></p>
+<div class="greca"></div>
+<div class='hojas h1'><svg viewBox='0 0 300 300' aria-hidden='true'><g transform='translate(-15 45) rotate(-8) scale(1.15)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#14532d'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g><g transform='translate(30 -10) rotate(78) scale(1.2)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#1b6b34'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g><g transform='translate(-10 -5) rotate(42) scale(1.35)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#2f8f3e'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g><g transform='translate(0 20) rotate(20) scale(0.85)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#57b04a'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g><g transform='translate(15 0) rotate(62) scale(0.8)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#76c655'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g></svg></div><div class='hojas h2'><svg viewBox='0 0 300 300' aria-hidden='true'><g transform='translate(-15 45) rotate(-8) scale(1.15)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#14532d'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g><g transform='translate(30 -10) rotate(78) scale(1.2)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#1b6b34'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g><g transform='translate(-10 -5) rotate(42) scale(1.35)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#2f8f3e'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g><g transform='translate(0 20) rotate(20) scale(0.85)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#57b04a'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g><g transform='translate(15 0) rotate(62) scale(0.8)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#76c655'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g></svg></div><div class='hojas h3'><svg viewBox='0 0 300 300' aria-hidden='true'><g transform='translate(-15 45) rotate(-8) scale(1.15)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#14532d'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g><g transform='translate(30 -10) rotate(78) scale(1.2)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#1b6b34'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g><g transform='translate(-10 -5) rotate(42) scale(1.35)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#2f8f3e'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g><g transform='translate(0 20) rotate(20) scale(0.85)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#57b04a'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g><g transform='translate(15 0) rotate(62) scale(0.8)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#76c655'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g></svg></div><div class='hojas h4'><svg viewBox='0 0 300 300' aria-hidden='true'><g transform='translate(-15 45) rotate(-8) scale(1.15)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#14532d'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g><g transform='translate(30 -10) rotate(78) scale(1.2)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#1b6b34'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g><g transform='translate(-10 -5) rotate(42) scale(1.35)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#2f8f3e'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g><g transform='translate(0 20) rotate(20) scale(0.85)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#57b04a'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g><g transform='translate(15 0) rotate(62) scale(0.8)'><path d='M0 0C40-55 130-60 210 0C130 60 40 55 0 0Z' fill='#76c655'/><path d='M0 0H195M50 0l30-30M50 0l30 30M95 0l32-32M95 0l32 32M140 0l26-23M140 0l26 23' stroke='#ffffff30' stroke-width='3' fill='none'/></g></svg></div>
+<main>
+  <img class="logo" alt="Preliminares Plancks: guacamayo" src="../../img/eventos/2027-PrelisPLANCKS/Prelis27_Logo.png">
+  <h1>Resultados</h1>
+  <section class="tarjeta">
+    <form id="consulta">
+      <label for="userInput" style="width:100%">Introduce el DNI del capitán/na del equipo:</label>
+      <input type="text" id="userInput" placeholder="Ej.: 12345678Z" autocomplete="off" spellcheck="false" maxlength="14" required>
+      <button type="submit">Consultar</button>
+    </form>
+  </section>
+  <div id="output" aria-live="polite"></div>
+</main>
+<div class="greca"></div>
 
-    <script>
-        // Store only the variable numbers for each key
-        const dataValues = {
- '20943860Z': ['Alexandroff Extension', 1, 46.5, 6.5, 6.0, 7.0, 7.5, 10.0, 5.5, 2.0, 2.0],
- '79417119M': ['Quack Quark', 2, 41.0, 6.0, 0.5, 7.0, 7.0, 8.5, 5.5, 2.0, 4.5],
- '20944865F': ['Sacerdotes Awámicos', 3, 39.75, 7.0, 0.5, 7.0, 7.0, 5.75, 4.0, 8.0, 0.5],
- '11898296M': ['El Frente Huygens', 4, 38.75, 9.0, 1.0, 3.0, 8.0, 8.25, 2.0, 4.0, 3.5],
- '09101126A': ['Muíno Neutrónico', 5, 38.35, 5.6, 2.25, 6.0, 8.5, 10.0, 5.5, 0.0, 0.5],
- '26262429V': ['Hasbulla Rockets', 6, 37.5, 1.5, 3.0, 5.0, 7.5, 8.0, 5.0, 0.0, 7.5],
- '23858769H': ['Los 4 Plancktasticos', 7, 36.45, 8.0, 1.5, 4.0, 6.0, 6.95, 2.0, 1.0, 7.0],
- '78101088B': ['Planck Projectiu', 8, 36.15, 6.9, 2.0, 7.5, 10.0, 0.0, 1.5, 2.0, 6.25],
- '21747898H': ['El Troncocono de Revolución', 9, 35.75, 6.25, 1.5, 2.0, 8.0, 7.0, 5.5, 0.0, 5.5],
- '02780434X': ['Panisperna', 10, 30.6, 6.0, 0.1, 2.0, 8.5, 8.5, 3.5, 0.0, 2.0],
- '46419475R': ['Els deixebles de´n Blas', 11, 30.0, 5.0, 0.0, 5.0, 5.0, 2.0, 6.0, 0.0, 7.0],
- '70958795T': ['Polaris', 12, 29.5, 5.5, 0.0, 0.0, 5.0, 10.0, 5.0, 3.0, 1.0],
- '45190687B': ['UMoix', 13, 29.1, 6.0, 1.5, 7.0, 8.5, 6.1, 0.0, 0.0, 0.0],
- '39445729Q': ['4 Calçots', 14, 28.0, 5.5, 4.0, 9.0, 8.5, 0.0, 1.0, 0.0, 0.0],
- '79295649K': ['Bremsstrahlung', 15, 27.8, 5.8, 5.0, 6.5, 1.0, 6.0, 2.5, 0.0, 1.0],
- '17487236Z': ['QuantumComunicationsSL', 16, 27.55, 7.0, 3.25, 0.0, 8.0, 1.05, 3.0, 0.0, 5.25],
- '05452019F': ['Los chicos del Papel', 17, 27.3, 4.0, 1.0, 0.0, 10.0, 5.8, 6.5, 0.0, 0.0],
- '20918498K': ['Incendio Forestal', 18, 27.1, 4.6, 0.0, 4.0, 7.0, 0.0, 5.5, 0.0, 6.0],
- '45990007N': ['Charles & the sundays', 18, 27.1, 8.0, 1.1, 3.0, 8.5, 0.0, 2.5, 0.0, 4.0],
- '54362371P': ['Los Fisiados', 20, 25.15, 4.0, 2.1, 1.0, 8.5, 2.55, 2.0, 0.0, 5.0],
- '51250314N': ['Física CEU', 21, 24.6, 5.0, 4.85, 0.0, 7.0, 0.5, 2.0, 0.0, 5.25],
- '55111446L': ['Operador Nablajazo', 22, 24.25, 4.75, 0.0, 2.0, 8.5, 0.0, 4.0, 1.0, 4.0],
- '74392068V': ['Vivo o muerto...', 22, 24.25, 7.5, 4.25, 0.0, 6.0, 0.5, 6.0, 0.0, 0.0],
- '79115372H': ['CFJ', 24, 24.05, 5.0, 1.75, 0.0, 8.0, 0.3, 2.0, 3.0, 4.0],
- '09101425A': ['El Quark-teto', 25, 22.75, 4.75, 6.5, 0.0, 5.5, 0.0, 0.0, 0.0, 6.0],
- '71050796R': ['Soy un truhan, soy un señor', 26, 22.55, 6.0, 2.25, 0.0, 8.0, 0.3, 5.0, 0.0, 1.0],
- '79119243W': ['Caipiriñas', 26, 22.55, 6.55, 2.25, 0.0, 10.0, 2.75, 1.0, 0.0, 0.0],
- '80235258B': ['Fisicoleguillas', 28, 22.3, 5.55, 2.0, 3.0, 7.25, 0.0, 0.0, 0.0, 4.5],
- '26888252X': ['Electrons de València', 29, 22.0, 2.5, 3.0, 5.0, 3.0, 0.0, 0.0, 0.0, 8.5],
- '79298781W': ['Vito Kleenex', 30, 21.75, 6.0, 1.25, 0.0, 5.0, 0.0, 1.0, 2.0, 6.5],
- '78138076S': ['Los polidemonios de Hermite', 31, 21.55, 3.55, 0.5, 0.0, 7.0, 5.0, 5.5, 0.0, 0.0],
- '79460292F': ['Planckhadores', 32, 21.1, 5.5, 1.1, 2.0, 8.5, 1.0, 1.5, 0.0, 1.5],
- '72193012Z': ['Cuadrupolo cántabro', 33, 20.9, 6.6, 0.5, 1.0, 5.0, 5.3, 0.5, 1.0, 1.0],
- '58052638V': ['CentrifuGauss', 34, 20.75, 7.75, 0.5, 0.0, 5.0, 0.0, 0.0, 0.0, 7.5],
- '48646339M': ['Top Quarks', 34, 20.75, 4.25, 1.5, 7.0, 8.0, 0.0, 0.0, 0.0, 0.0],
- '22760664W': ['Tres ondas y una partícula', 36, 20.5, 5.0, 4.0, 0.0, 6.0, 0.0, 5.5, 0.0, 0.0],
- '21783354P': ['Pèsols', 37, 20.3, 2.3, 0.0, 3.5, 7.0, 7.5, 0.0, 0.0, 0.0],
- '45616124V': ['Los dados de Dios', 38, 20.0, 7.0, 0.0, 0.0, 5.0, 0.0, 2.0, 0.0, 6.0],
- '06589247T': ['Los Balodinos', 38, 20.0, 7.25, 3.75, 0.0, 7.0, 2.0, 0.0, 0.0, 0.0],
- '49569865N': ['Mentes relativistas', 38, 20.0, 5.5, 0.0, 0.0, 7.0, 0.0, 5.5, 2.0, 0.0],
- '46419288K': ['La plantxa', 41, 19.25, 4.75, 0.5, 0.0, 5.5, 0.0, 0.0, 0.0, 8.5],
- '39410065W': ['Obreros Unidos', 42, 19.0, 6.0, 0.5, 5.0, 6.0, 0.0, 1.5, 0.0, 0.0],
- '44438538P': ['Bestias Titánicas', 43, 18.7, 4.7, 0.5, 0.0, 6.0, 7.5, 0.0, 0.0, 0.0],
- '47196305Y': ['Harmònics esfèrics', 44, 18.5, 4.25, 6.25, 2.0, 0.0, 0.0, 5.0, 0.0, 1.0],
- '45951636M': ['Lagrange Multiplayers', 44, 18.5, 2.5, 0.5, 0.0, 7.5, 0.0, 0.0, 0.0, 8.0],
- '43383081K': ['Entropic Warriors', 46, 18.25, 5.75, 0.0, 0.0, 7.0, 0.0, 5.5, 0.0, 0.0],
- '46195947X': ['Bohrratxos', 47, 18.1, 6.6, 1.0, 0.0, 4.5, 3.5, 0.5, 0.0, 2.0],
- '45135962A': ['Órdago a chica', 48, 18.05, 1.75, 0.75, 3.0, 5.75, 1.8, 5.0, 0.0, 0.0],
- '45324482S': ['Wronskianos', 49, 18.0, 7.0, 1.0, 1.0, 4.5, 0.0, 0.0, 0.0, 4.5],
- '45398345W': ['3 catetos y una hipotenusa', 50, 17.75, 4.1, 0.0, 2.0, 8.25, 0.4, 2.0, 1.0, 0.0],
- '49562523F': ['Al pan planck, al vino vino; po tríncame el neutrino', 51, 17.55, 2.5, 1.0, 0.0, 7.5, 1.55, 0.0, 0.0, 5.0],
- '49271843R': ['QuímicsFiltrats', 52, 17.5, 4.5, 0.5, 1.0, 4.5, 0.0, 0.0, 0.0, 7.0],
- '09089060N': ['Quantum Quirkification', 53, 17.3, 2.3, 0.5, 0.0, 4.0, 5.5, 0.0, 0.0, 5.0],
- '05463531L': ['Neutrinas', 53, 17.3, 0.6, 0.7, 4.0, 3.0, 5.0, 2.0, 0.0, 2.0],
- '43888222J': ['PLK', 55, 17.25, 4.75, 1.5, 4.0, 5.0, 0.0, 0.0, 0.0, 2.0],
- '71748269E': ['Geómetras', 56, 17.1, 5.1, 3.5, 0.0, 4.0, 0.0, 0.5, 0.0, 4.0],
- '51243487Q': ['No hay paja', 57, 16.75, 1.5, 4.5, 6.0, 0.0, 0.0, 0.0, 0.0, 4.75],
- '79479553V': ['Yakuzen', 58, 16.7, 3.3, 2.7, 0.0, 4.0, 2.7, 0.0, 4.0, 0.0],
- '26311212V': ['Esclaus del Jan Pau', 59, 16.0, 2.5, 3.5, 5.0, 4.5, 0.0, 0.5, 0.0, 0.0],
- '09091526V': ['Mufins', 59, 16.0, 3.0, 3.0, 0.0, 7.0, 0.0, 0.0, 3.0, 0.0],
- '12430122W': ['Los Hermíticos', 61, 15.25, 5.25, 0.5, 5.5, 4.0, 0.0, 0.0, 0.0, 0.0],
- '39939958K': ['Dextrogir', 62, 14.6, 4.1, 0.0, 3.0, 4.0, 0.0, 2.5, 0.0, 1.0],
- '48041789X': ['quartet formònicació', 63, 14.5, 6.0, 1.0, 0.0, 4.0, 0.0, 0.0, 0.0, 3.5],
- '49537608R': ['EigenSquad', 63, 14.5, 2.5, 0.5, 3.0, 8.5, 0.0, 0.0, 0.0, 0.0],
- '25374227Y': ['Boltzgang', 65, 14.1, 3.1, 4.0, 1.0, 1.0, 0.0, 2.0, 0.0, 3.0],
- '71973298L': ['Las gatitas de Schrödinger', 66, 14.05, 0.3, 0.75, 3.0, 4.0, 0.0, 5.0, 1.0, 0.0],
- '20934332P': ['Sin Potencial', 67, 14.0, 2.5, 0.0, 1.0, 5.0, 0.0, 5.5, 0.0, 0.0],
- '77558227L': ['Don limpio y los pelopantene', 67, 14.0, 1.0, 1.5, 0.0, 1.0, 0.0, 5.0, 0.0, 5.5],
- '02557317Q': ['Floris', 67, 14.0, 5.0, 0.0, 1.0, 5.0, 0.0, 3.0, 0.0, 0.0],
- '71185752Q': ['La Resistencia', 70, 13.75, 3.5, 0.5, 0.0, 5.0, 0.0, 0.0, 0.0, 4.75],
- '41030397F': ['Bolas Normales', 70, 13.75, 7.75, 1.0, 0.0, 5.0, 0.0, 0.0, 0.0, 0.0],
- '71979288F': ['Quintapillos', 70, 13.75, 4.5, 0.75, 2.0, 6.0, 0.0, 0.0, 0.0, 0.5],
- '71964362F': ['MRVA', 73, 13.5, 0.7, 0.5, 0.0, 5.0, 0.8, 2.0, 0.0, 4.5],
- '05962790V': ['Los Invariantes', 73, 13.5, 3.5, 1.0, 0.0, 5.0, 0.0, 0.0, 0.0, 4.0],
- '71233845Q': ['ket-importa', 75, 13.15, 1.4, 0.0, 0.0, 6.0, 0.0, 0.0, 0.0, 5.75],
- '71737696Y': ['The Last Dance', 76, 13.0, 4.5, 1.5, 0.0, 5.0, 0.0, 2.0, 0.0, 0.0],
- 'Y4303989J': ['DE MODO QUE', 76, 13.0, 6.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 5.0],
- '50982446W': ['Inter de broglie', 76, 13.0, 5.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 7.5],
- '49856358V': ['Anti-Abellanianos', 79, 12.6, 7.1, 0.0, 1.0, 4.5, 0.0, 0.0, 0.0, 0.0],
- '70593809R': ['Fast and Fouriers', 80, 12.5, 5.0, 0.5, 5.0, 1.0, 0.0, 1.0, 0.0, 0.0],
- '48284706R': ['Cocineros de tartas de manzana', 81, 12.25, 5.0, 3.5, 0.0, 1.0, 2.75, 0.0, 0.0, 0.0],
- '52069884T': ['Canteranos', 82, 12.0, 6.0, 0.0, 2.0, 4.0, 0.0, 0.0, 0.0, 0.0],
- '71312311Y': ['Joule-igans', 82, 12.0, 6.0, 0.5, 0.0, 5.5, 0.0, 0.0, 0.0, 0.0],
- '72183532X': ['Los hipotéticos', 82, 12.0, 1.5, 2.0, 3.0, 5.5, 0.0, 0.0, 0.0, 0.0],
- '09085101D': ['Los primos de Golbach', 82, 12.0, 1.75, 0.0, 0.0, 6.5, 0.0, 0.0, 0.0, 3.75],
- '70834329X': ['NPCs', 86, 11.75, 7.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0, 2.75],
- '25368756D': ['Kitten cats', 87, 11.1, 6.5, 0.6, 0.0, 0.0, 0.0, 0.0, 0.0, 4.0],
- '23875235Q': ['Pablo Gómez (real)', 88, 11.0, 5.0, 0.5, 0.0, 3.5, 0.0, 0.0, 0.0, 2.0],
- '13312488L': ['Menú Bourbon', 89, 10.9, 0.3, 0.5, 2.0, 2.5, 4.6, 1.0, 0.0, 0.0],
- '54601021X': ['Ultimo y verdadero club de fans de: Perla Shumajer', 90, 10.55, 2.05, 1.5, 0.0, 5.0, 0.0, 0.0, 0.0, 2.0],
- '43461190E': ['Fallo y error', 91, 10.5, 6.0, 1.5, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0],
- '34362151J': ['ERROMANTIKOAK', 91, 10.5, 4.0, 1.75, 0.0, 1.5, 1.75, 0.0, 0.0, 1.5],
- '71315100N': ['DonnerKetBra', 93, 10.4, 1.15, 1.25, 0.0, 1.0, 0.0, 4.5, 0.0, 2.5],
- '49269145V': ['Anècdota precària', 94, 10.35, 6.85, 0.0, 0.0, 1.0, 1.5, 1.0, 0.0, 0.0],
- '41589828D': ['Els Quarkies', 95, 10.3, 0.3, 0.0, 6.0, 3.5, 0.0, 0.5, 0.0, 0.0],
- '26274450D': ['No Pressure, Just Plancks', 96, 10.25, 1.75, 1.5, 1.0, 0.0, 0.0, 0.0, 0.0, 6.0],
- '58442505B': ['El Bosón de la Mon', 96, 10.25, 2.5, 0.75, 4.0, 0.0, 0.0, 0.0, 0.0, 3.0],
- '26650765K': ['Electrobros i Joel', 98, 9.5, 5.75, 0.75, 1.0, 2.0, 0.0, 0.0, 0.0, 0.0],
- '39399731H': ['Low S.A.', 98, 9.5, 3.5, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 4.0],
- '03952121P': ['Batamanters', 100, 9.4, 2.15, 0.25, 0.0, 6.5, 0.0, 0.5, 0.0, 0.0],
- '47424633J': ['Operador{FQ}', 101, 9.3, 1.3, 0.0, 0.0, 4.0, 0.0, 0.0, 0.0, 4.0],
- '49368107X': ['FFT xk NFT', 101, 9.3, 3.8, 0.0, 2.0, 1.5, 0.0, 2.0, 0.0, 0.0],
- '48781926F': ['payicos', 101, 9.3, 0.8, 1.0, 3.0, 0.0, 0.0, 0.5, 0.0, 4.0],
- '79171017A': ['Hopkings', 104, 9.05, 1.05, 1.5, 1.0, 3.5, 0.0, 2.0, 0.0, 0.0],
- '70966060C': ['Labubuneta Superpuesta', 105, 9.0, 7.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 1.5],
- '18076061Q': ['Galileos', 105, 9.0, 3.5, 1.0, 4.0, 0.0, 0.0, 0.0, 0.0, 0.5],
- '53868341H': ['Las Ondas Traviesas de Erwin Schrödinger', 107, 8.95, 3.35, 0.1, 0.0, 5.0, 0.0, 0.5, 0.0, 0.0],
- '20095027L': ['La granja de los huevos', 108, 8.9, 0.3, 0.6, 5.0, 3.0, 0.0, 0.0, 0.0, 0.0],
- '55035695F': ['LOS CABALLEROS DE LORD KELVIN', 109, 8.85, 4.1, 0.25, 0.0, 2.5, 0.0, 0.0, 0.0, 2.0],
- '23333258B': ['El club de la PRBA105', 110, 8.75, 1.25, 0.5, 1.0, 1.5, 0.0, 0.5, 0.0, 4.0],
- '51753628V': ['Los Wrongskianos', 111, 8.5, 2.5, 1.5, 0.0, 3.5, 0.0, 1.0, 0.0, 0.0],
- '73221083P': ['Ragazzi di via lagunera', 111, 8.5, 3.5, 0.0, 0.0, 5.0, 0.0, 0.0, 0.0, 0.0],
- '11873354H': ['Los Lagrangitos', 111, 8.5, 4.5, 0.0, 1.0, 3.0, 0.0, 0.0, 0.0, 0.0],
- '54984133B': ['Runge-Fruta 4', 114, 8.0, 6.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0],
- '06603998P': ['Dúplex de pitos', 115, 7.8, 3.3, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 4.0],
- '54169889J': ['La onda canaria', 116, 7.75, 2.5, 0.0, 1.0, 0.0, 2.25, 2.0, 0.0, 0.0],
- '45192538E': ['Ricci-Culous', 117, 7.35, 0.85, 1.0, 0.0, 4.0, 0.0, 0.5, 0.0, 1.0],
- '71326357E': ['Los Masones π', 117, 7.35, 3.25, 0.1, 0.0, 4.0, 0.0, 0.0, 0.0, 0.0],
- '49443403G': ['Toñito', 119, 7.0, 7.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
- '05957061S': ['E=mc^2 y ya estaría', 120, 6.85, 6.25, 0.6, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
- '48278724E': ['3milk1coffee', 121, 6.8, 1.3, 0.0, 0.0, 4.0, 0.0, 0.5, 1.0, 0.0],
- '21804616H': ['Tetes Termodinámicos', 122, 6.5, 2.5, 0.0, 0.0, 4.0, 0.0, 0.0, 0.0, 0.0],
- '03960611B': ['Mistura Paradoxal', 123, 6.3, 1.3, 1.0, 0.0, 4.0, 0.0, 0.0, 0.0, 0.0],
- '71364605K': ['Espectros Cuánticos', 124, 6.0, 0.0, 0.0, 0.0, 4.0, 0.0, 2.0, 0.0, 0.0],
- '50252506J': ['Tensor de incompetencia', 124, 6.0, 3.75, 0.25, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0],
- '49719884W': ['Wash Planck´s belly', 124, 6.0, 5.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
- '79124818B': ['gorputz baltza sobre lienzo', 124, 6.0, 2.0, 0.5, 0.0, 3.5, 0.0, 0.0, 0.0, 0.0],
- '03242966N': ['3 fermionas y un bosón', 128, 5.25, 0.0, 0.0, 0.0, 5.25, 0.0, 0.0, 0.0, 0.0],
- '39534654T': ['The Einstein Files', 128, 5.25, 2.5, 0.75, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0],
- '08009519E': ['Wilhelmina', 128, 5.25, 1.25, 4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
- '46378734Q': ['Llapis afilats', 131, 5.1, 4.5, 0.6, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
- '49404190Y': ['Risco de Rotura', 132, 4.8, 4.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
- '53778382N': ['c=1', 133, 4.5, 2.5, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
- '71349607L': ['Nico y Lás', 133, 4.5, 2.25, 0.75, 0.0, 1.5, 0.0, 0.0, 0.0, 0.0],
- '47244397M': ['Good Physicists', 135, 3.7, 1.7, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0],
- '49325254Y': ['Lxs Maxettes', 136, 3.5, 0.0, 0.5, 3.0, 0.0, 0.0, 0.0, 0.0, 0.0],
- '49441520F': ['Grupo Avelino', 136, 3.5, 3.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
- '49169670V': ['las gatitas radioactivas', 138, 3.25, 0.25, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0],
- '71796458A': ['Gauss and Roses', 139, 3.1, 0.0, 0.1, 3.0, 0.0, 0.0, 0.0, 0.0, 0.0],
- '06022096Y': ['the big leagues', 140, 3.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0],
- '23829277N': ['Los Little Einsteins', 141, 2.8, 2.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
- '41626815N': ['Bagan gang', 142, 2.5, 1.0, 0.5, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0],
- '53936678E': ['El trío electrodinámico', 143, 2.2, 1.6, 0.1, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5],
- '21766327R': ['Falta nom', 144, 2.0, 0.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0],
- '58428739E': ['Tres cuerpos y un problema', 145, 1.3, 0.3, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
- '71185101D': ['Grupillo 3', 146, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0],
- '51740145N': ['Chiqui-Tum-PlankPlank', 147, 0.8, 0.3, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
- '05468130H': ['NosEquivocamosDeCarrera', 148, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
- '29510622N': ['Golden Atoms', 148, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
-};
+<script>
+// Estructura: [Nombre Equipo, Posición, Total, P1, P2, P3, P4, P5, P6, P7, P8, P9]
+const dataValues = {
+            '70270503Y': ['El Frente Huygens', 1, 48.05, 4.8, 7.5, 9.25, 0.0, 1.5, 0.0, 9.5, 9.75, 5.75],
+            '20944865F': ['Sacerdotes Awámicos', 2, 46.1, 7.6, 10.0, 6.5, 0.0, 1.5, 4.5, 8.0, 6.5, 1.5],
+            '71349469L': ['Planck inclinat', 3, 44.3, 9.3, 10.0, 9.0, 0.0, 2.0, 0.0, 5.0, 7.0, 2.0],
+            '60729982T': ["Watt is love? Baby don't Hertz me", 4, 40.25, 3.0, 9.5, 8.5, 0.0, 0.5, 9.5, 5.0, 2.75, 1.5],
+            '20943860Z': ['Alexandroff Extension', 5, 40.0, 1.5, 10.0, 5.5, 5.5, 4.0, 1.0, 4.5, 1.5, 6.5],
+            '77862805P': ['Quantum Computing Utrera', 6, 40.0, 3.0, 10.0, 4.0, 0.0, 6.0, 0.0, 9.5, 3.0, 4.5],
+            '03952121P': ['Invariancia bajo Cambio de Tercio', 7, 38.6, 3.1, 10.0, 5.5, 6.75, 0.0, 0.0, 7.5, 4.25, 1.5],
+            '54300819G': ['Homo Genius', 8, 37.75, 3.5, 10.0, 5.25, 3.0, 0.5, 5.0, 7.0, 0.0, 3.5],
+            '26888252X': ['Electrons de València', 9, 36.1, 4.6, 9.5, 0.25, 0.0, 1.5, 9.5, 4.5, 2.25, 4.0],
+            '21747898H': ['Neutrinos Sin Fronteras', 10, 34.0, 0.5, 9.5, 6.0, 2.0, 1.0, 0.0, 4.5, 9.0, 1.5],
+            '12346965J': ['Rayo UVa', 11, 33.1, 4.6, 9.5, 5.0, 2.0, 0.5, 4.0, 7.5, 0.0, 0.0],
+            '24422695F': ['Therians de Schrödinger', 12, 31.9, 2.9, 10.0, 6.0, 0.0, 0.0, 0.0, 3.5, 5.0, 4.5],
+            '41632248V': ['Escalars desorientats', 13, 31.85, 5.1, 8.5, 1.0, 0.0, 0.5, 0.0, 8.0, 2.75, 6.0],
+            '49705011X': ['Cuadrivictor', 14, 31.0, 1.5, 9.0, 3.0, 0.0, 1.0, 0.0, 7.5, 7.0, 2.0],
+            '72226735L': ['La grange', 15, 29.75, 4.5, 9.5, 2.75, 0.0, 0.5, 2.5, 3.5, 3.0, 3.5],
+            '48046613G': ['GretafisJofre', 16, 29.1, 3.8, 9.0, 0.5, 0.0, 1.0, 0.0, 2.0, 3.0, 9.8],
+            '77482103W': ['USCiladores', 17, 28.9, 3.9, 10.0, 3.5, 0.0, 0.5, 0.0, 3.5, 4.5, 3.0],
+            '46097898X': ['Rayo maxwelliano', 18, 27.85, 2.1, 9.5, 3.5, 0.25, 0.0, 0.0, 7.5, 0.0, 5.0],
+            '78138076S': ['Los polidemonios de Hermite', 19, 27.6, 5.1, 6.5, 4.0, 0.0, 1.0, 0.0, 5.0, 6.0, 0.0],
+            '49271843R': ['Químics Infiltrats', 20, 26.0, 3.5, 10.0, 3.0, 3.0, 1.0, 0.0, 2.5, 0.0, 3.0],
+            '22760664W': ['Merequetengue', 21, 25.8, 0.3, 9.5, 3.5, 0.0, 0.5, 1.0, 3.5, 4.0, 3.5],
+            '21160671G': ['Bunyitació espontània', 22, 25.15, 0.4, 10.0, 0.0, 1.75, 3.0, 0.0, 10.0, 0.0, 0.0],
+            '20970186M': ['Sin potencial', 23, 24.8, 0.8, 10.0, 2.0, 0.5, 0.0, 0.0, 1.0, 9.0, 1.5],
+            '23898170C': ['Twelvefold way', 24, 24.6, 3.1, 8.0, 2.0, 0.0, 0.0, 0.0, 2.5, 7.25, 1.75],
+            '45616124V': ['Los Dados de Dios', 25, 24.55, 0.3, 9.0, 6.0, 3.0, 0.5, 0.0, 2.0, 3.75, 0.0],
+            '77693715Z': ['Los caballeros de Marco', 26, 24.15, 7.4, 0.5, 4.0, 5.0, 0.0, 0.0, 4.5, 1.25, 1.5],
+            '06589247T': ['Her-Míticos', 27, 24.0, 0.0, 10.0, 6.0, 0.0, 2.5, 0.0, 3.5, 2.0, 0.0],
+            '21762544J': ['Del Molino Roa', 28, 24.0, 7.0, 1.5, 1.0, 0.0, 0.5, 0.0, 4.0, 5.0, 5.0],
+            '51250314N': ['Feynman Enjoyers', 29, 23.8, 9.3, 3.0, 2.0, 0.0, 4.0, 0.0, 0.0, 2.0, 3.5],
+            '54813119W': ['Alice and the Bobs', 30, 23.75, 2.0, 9.0, 1.5, 7.75, 0.0, 0.5, 1.5, 0.0, 1.5],
+            '49259672C': ['Imagine Hadrons', 31, 23.0, 0.0, 6.5, 6.0, 0.0, 0.0, 0.0, 7.0, 2.0, 1.5],
+            '12430122W': ['Los Hermíticos', 32, 22.75, 0.5, 2.0, 3.5, 2.75, 0.0, 0.0, 4.0, 8.5, 1.5],
+            '49226282A': ['Las gatitas de Schrödinger', 33, 22.55, 4.3, 9.5, 3.0, 0.0, 1.0, 0.0, 2.5, 0.75, 1.5],
+            '0278434X': ['Panisperna', 34, 22.5, 0.0, 10.0, 3.0, 0.0, 3.0, 0.0, 0.0, 2.0, 4.5],
+            '80225005Q': ['Noetherite', 35, 22.5, 0.0, 5.0, 6.0, 0.0, 0.0, 0.0, 6.5, 3.5, 1.5],
+            '48791034F': ['Larpi Larp', 36, 22.05, 8.3, 0.0, 0.5, 0.0, 2.0, 7.5, 0.0, 0.75, 3.0],
+            '49221567A': ['Quartet Formació', 37, 21.75, 5.5, 9.0, 3.25, 1.0, 0.5, 0.0, 2.0, 0.5, 0.0],
+            '52017529Q': ['el cuadrivector definitivo', 38, 21.0, 8.5, 0.0, 3.75, 0.0, 0.0, 0.0, 0.0, 7.25, 1.5],
+            '26311212V': ['Bohrn to win', 39, 20.8, 3.8, 8.5, 0.5, 0.0, 2.0, 0.0, 2.5, 2.0, 1.5],
+            '47592600B': ['Plancktons', 40, 20.8, 5.8, 6.0, 1.5, 0.0, 0.0, 0.0, 5.0, 2.5, 0.0],
+            '70850881W': ['La Paradoja de Parrondo', 41, 20.5, 3.5, 6.0, 6.0, 0.0, 0.0, 0.0, 2.5, 1.0, 1.5],
+            '79479553V': ['Yakuzen', 42, 20.4, 2.9, 3.0, 3.0, 1.5, 0.5, 0.0, 3.5, 4.5, 1.5],
+            '53868341H': ['Ciencia Radiactiva', 43, 20.3, 0.3, 9.0, 1.5, 0.0, 0.0, 0.0, 5.5, 2.5, 1.5],
+            '79171017A': ['Dirus&Genars', 44, 19.75, 3.0, 0.0, 3.5, 0.0, 1.5, 0.0, 3.0, 7.75, 1.0],
+            '71741718A': ['Los Planckhaos', 45, 19.75, 0.0, 8.0, 4.0, 0.25, 0.0, 0.5, 3.5, 2.0, 1.5],
+            '39982176B': ['Woke Warriors', 46, 19.5, 4.0, 7.5, 2.5, 0.0, 1.5, 0.0, 4.0, 0.0, 0.0],
+            '70966060C': ['Élite 4', 47, 19.4, 4.4, 6.5, 3.5, 0.0, 2.0, 0.0, 0.0, 0.0, 3.0],
+            '39438790T': ['Charlie Quark', 48, 19.3, 0.3, 0.0, 3.0, 4.0, 1.0, 0.0, 7.5, 0.0, 3.5],
+            '41649794Z': ['Focault Noté-Chopè', 49, 19.05, 1.3, 6.5, 0.75, 0.0, 3.0, 0.0, 6.0, 0.0, 1.5],
+            '45192538E': ['PitotEnjoyers', 50, 19.0, 0.0, 9.0, 2.25, 0.0, 0.5, 0.0, 4.0, 1.75, 1.5],
+            '06659478N': ['Los desfasados', 51, 17.9, 3.4, 10.0, 1.5, 0.0, 1.5, 0.0, 0.0, 0.0, 1.5],
+            '49529878E': ['La hermandad del Espín', 52, 17.5, 0.0, 9.0, 3.0, 0.0, 1.0, 0.0, 4.5, 0.0, 0.0],
+            '25368756D': ['Germans Planckton', 53, 17.15, 3.9, 9.0, 3.75, 0.0, 0.0, 0.0, 0.0, 0.5, 0.0],
+            '02573852Z': ['Little Ciracs', 54, 16.55, 1.3, 1.0, 3.5, 0.0, 0.0, 3.5, 1.0, 4.75, 1.5],
+            '53954535P': ['Mínimos cuadrados', 55, 16.55, 0.8, 8.0, 1.5, 0.0, 0.0, 0.0, 3.5, 2.75, 0.0],
+            '79283307F': ['PEM²Seconds', 56, 16.5, 3.0, 3.5, 1.0, 0.0, 1.5, 0.0, 6.0, 1.5, 0.0],
+            '58434069Q': ['schwarzitos', 57, 16.3, 4.3, 1.0, 4.0, 0.0, 0.0, 0.0, 0.0, 0.0, 7.0],
+            '49485741E': ['Los cuatro enanitos', 58, 16.3, 2.3, 7.0, 3.0, 0.0, 0.0, 0.0, 4.0, 0.0, 0.0],
+            '52069884T': ['Canteranos', 59, 15.6, 2.6, 5.5, 0.5, 0.0, 1.0, 0.0, 3.5, 1.0, 1.5],
+            '15494968Y': ['⟨A|M|P⟩', 60, 15.5, 0.0, 10.0, 0.0, 0.0, 0.0, 0.0, 0.0, 5.5, 0.0],
+            '73446812S': ['H sin barra', 61, 15.25, 2.0, 8.0, 2.25, 0.0, 0.5, 0.0, 2.5, 0.0, 0.0],
+            '50596890H': ['Gatos de Schrödinger', 62, 14.5, 1.0, 9.0, 1.5, 0.0, 0.0, 0.0, 3.0, 0.0, 0.0],
+            '26274450D': ['Planck’s plank prank plan', 63, 14.5, 6.0, 0.0, 2.0, 0.0, 0.0, 0.0, 5.0, 0.0, 1.5],
+            '58053356E': ['Herejía Cinética', 64, 14.5, 4.5, 0.0, 5.5, 0.0, 1.0, 0.0, 0.0, 0.5, 3.0],
+            '51541303M': ['Los cuerpos negros', 65, 14.5, 0.5, 9.0, 0.5, 0.0, 0.0, 0.0, 4.5, 0.0, 0.0],
+            '24445653B': ['quesitosfisicos', 66, 14.35, 4.1, 6.0, 1.25, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0],
+            '77796756S': ['Los tres quarks', 67, 14.1, 5.1, 7.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0],
+            '45951636M': ["Zhang's et al.", 68, 14.0, 0.0, 9.0, 1.0, 0.0, 0.5, 0.0, 3.5, 0.0, 0.0],
+            '54198502Z': ['Cuaterniones singulares', 69, 13.85, 8.1, 0.0, 0.25, 0.0, 1.0, 0.0, 3.0, 0.0, 1.5],
+            '47319423M': ['One tensor', 70, 13.6, 1.6, 8.0, 1.5, 0.0, 0.0, 0.0, 1.0, 0.0, 1.5],
+            '49368107X': ['FFTNFT', 71, 13.5, 0.0, 10.0, 1.5, 0.0, 0.0, 0.0, 0.0, 0.5, 1.5],
+            '43461190E': ['Pavos ℝ', 72, 13.5, 0.0, 9.5, 0.5, 0.0, 0.0, 0.0, 2.0, 0.0, 1.5],
+            '53842252B': ['Paquetes Cuantizados', 73, 13.4, 6.4, 0.0, 0.0, 2.0, 5.0, 0.0, 0.0, 0.0, 0.0],
+            '41607759T': ['Planckton', 74, 13.35, 4.6, 4.5, 0.25, 0.0, 0.5, 0.0, 1.0, 0.5, 2.0],
+            '09101425A': ['QuarkTeto', 75, 13.3, 1.8, 2.0, 3.5, 0.0, 0.5, 0.0, 1.0, 3.5, 1.0],
+            '76736817P': ['Quinientosdieciocho', 76, 13.0, 0.0, 7.0, 0.5, 0.0, 0.0, 0.0, 0.5, 2.0, 3.0],
+            '53778382N': ['c=1', 77, 12.8, 1.3, 9.5, 1.5, 0.0, 0.5, 0.0, 0.0, 0.0, 0.0],
+            '21804616H': ['Unos Pelaos', 78, 12.8, 1.3, 0.0, 3.5, 0.0, 0.0, 0.0, 4.0, 0.0, 4.0],
+            '46378734Q': ['Equip 3', 79, 12.65, 2.4, 6.5, 3.25, 0.0, 0.0, 0.0, 0.0, 0.5, 0.0],
+            '06615535E': ['Tetraedro de Frenet', 80, 12.3, 3.8, 0.5, 3.0, 0.0, 0.0, 0.0, 4.5, 0.5, 0.0],
+            '58436330T': ['EquipoMody', 81, 12.25, 0.0, 7.0, 0.0, 0.0, 1.0, 0.0, 0.0, 4.25, 0.0],
+            '03512502B': ['Los fisiados', 82, 12.0, 0.0, 0.0, 0.5, 1.0, 0.0, 0.0, 6.0, 1.5, 3.0],
+            '49404190Y': ['Vacas vestidas de uniforme', 83, 11.65, 1.4, 9.5, 0.75, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '70270929H': ['Fisión Imposible', 84, 11.6, 4.1, 0.0, 1.0, 0.0, 0.0, 0.0, 3.5, 0.0, 3.0],
+            '26885113E': ['et al. (27 AD)', 85, 11.1, 2.6, 7.5, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0],
+            '43570568N': ['Planck Gorgonzola', 86, 11.05, 0.8, 1.0, 3.0, 0.0, 1.0, 0.0, 3.5, 1.75, 0.0],
+            'X8471558Z': ['Les Gaussianes Tropicals', 87, 11.0, 0.5, 0.0, 3.0, 0.5, 0.0, 3.0, 2.5, 0.0, 1.5],
+            '15459957R': ['Grupo Trivial', 88, 11.0, 4.5, 0.0, 3.5, 0.0, 0.0, 0.0, 0.0, 0.0, 3.0],
+            '47423269Y': ['No tenim ni un Planck', 89, 10.55, 1.3, 2.5, 1.75, 0.0, 0.0, 0.0, 3.5, 0.0, 1.5],
+            '77872039L': ['Los Hijos de Lagrange', 90, 10.5, 5.5, 0.0, 2.5, 1.5, 1.0, 0.0, 0.0, 0.0, 0.0],
+            '02752797L': ['The Feyn Mans', 91, 10.0, 0.0, 9.5, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '45377214P': ['E=Hmc^2', 92, 10.0, 4.5, 0.0, 1.0, 0.0, 0.0, 0.0, 1.5, 2.0, 1.0],
+            '24471183B': ['Los Maoistas', 93, 9.9, 4.4, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 0.0, 3.5],
+            '78155863T': ['Jurassic Quark', 94, 9.6, 5.1, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.5],
+            '04243844E': ['Lambdabros', 95, 9.4, 2.4, 4.5, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.5],
+            '46419343F': ['Las Planckticipantes', 96, 9.35, 0.1, 3.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 5.75],
+            '61135553N': ['feynwomenn', 97, 9.3, 4.3, 0.5, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 3.5],
+            '39534654T': ['Matriu de Dirac', 98, 9.3, 0.3, 0.0, 1.0, 0.0, 0.5, 0.0, 4.5, 1.5, 1.5],
+            '50385960K': ['Sinvergüenzas', 99, 9.3, 0.3, 3.0, 3.5, 0.0, 0.0, 0.0, 1.0, 0.0, 1.5],
+            '05957061S': ['Métrica de AMS^2', 100, 9.25, 0.0, 2.5, 5.5, 0.0, 0.5, 0.0, 0.0, 0.75, 0.0],
+            '42419578B': ['error experimental', 101, 9.0, 0.0, 5.0, 0.0, 0.0, 0.5, 0.0, 2.0, 0.0, 1.5],
+            '21769976Q': ['Pastanagues', 102, 8.8, 1.8, 0.0, 1.0, 0.0, 2.0, 0.0, 0.0, 0.0, 4.0],
+            '70945265V': ['Axiomas desempleados', 103, 8.5, 5.0, 2.5, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '23829277N': ['Frutería Paqui', 104, 8.4, 6.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 1.5],
+            '12457256L': ['jorge bravais', 105, 8.25, 0.0, 3.0, 4.25, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0],
+            '50252506J': ['Tensor de incompetencia', 106, 8.25, 4.0, 0.0, 3.25, 0.0, 0.5, 0.0, 0.0, 0.5, 0.0],
+            '49551371X': ['Hannah Montana Linux', 107, 8.05, 3.3, 0.0, 0.25, 0.0, 0.0, 0.0, 0.0, 3.0, 1.5],
+            '55393518L': ['Terraplanckistas', 108, 7.9, 4.4, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.5, 2.0],
+            '26068565C': ['Los 4 fantásticos', 109, 7.8, 2.8, 0.0, 0.0, 0.0, 0.0, 0.0, 5.0, 0.0, 0.0],
+            '53838637F': ['Rust·eze', 110, 7.5, 0.0, 4.5, 0.5, 0.0, 0.5, 2.0, 0.0, 0.0, 0.0],
+            '77861614J': ['Los Munstereños', 111, 7.25, 0.0, 0.0, 3.25, 0.0, 0.0, 0.0, 0.0, 0.0, 4.0],
+            '48840343': ['Caballeros de la cuántica', 112, 6.8, 1.3, 2.5, 1.5, 0.0, 0.0, 1.0, 0.0, 0.5, 0.0],
+            '70921843D': ['Los Rayleigh', 113, 6.5, 1.0, 3.5, 0.0, 0.0, 1.5, 0.0, 0.0, 0.5, 0.0],
+            '77014174P': ['El resto', 114, 6.5, 1.5, 0.0, 0.0, 0.0, 0.0, 0.0, 3.5, 0.0, 1.5],
+            '47248781L': ['Los Diozes, el Payo y Jarvis', 115, 6.25, 0.5, 0.5, 1.25, 0.0, 0.5, 0.0, 2.0, 0.0, 1.5],
+            '34280677M': ['nama biru', 116, 6.0, 0.0, 2.5, 1.0, 0.0, 0.0, 0.0, 1.0, 0.0, 1.5],
+            '70974284X': ['Potenciales no efectivos', 117, 6.0, 6.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '48284706R': ['Las Ecuaciones de Maxwell', 118, 6.0, 0.0, 1.0, 3.5, 0.0, 0.0, 0.0, 0.0, 0.0, 1.5],
+            '78811179T': ['Hermanos Lagrangianos', 119, 5.6, 3.1, 1.5, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '05951599G': ['Cero Absoluto', 120, 5.4, 3.9, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.5],
+            '06591849A': ['lenz & co', 121, 5.35, 1.1, 3.5, 0.75, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '77680002D': ['Los Lobos de Ginebra', 122, 5.3, 0.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 2.0, 3.0],
+            '49642403P': ['Chopalex', 123, 5.3, 0.3, 0.0, 0.5, 0.0, 0.5, 0.0, 3.0, 0.0, 1.0],
+            '71982167X': ['The Big Plank Theory', 124, 5.1, 1.1, 2.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0],
+            '15486242C': ['Las Trastornadas de Lorentz', 125, 5.0, 2.0, 0.0, 1.5, 0.0, 0.0, 0.0, 0.0, 0.0, 1.5],
+            '49762962R': ['Los Agnes Pockels', 126, 4.8, 1.3, 3.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '49821393N': ['Conesa & friends', 127, 4.6, 3.6, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0],
+            '48837940Q': ['Los toroides magnetizados', 128, 4.4, 4.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '24544624J': ['No hay Bra sin Ket', 129, 4.35, 1.6, 0.0, 1.5, 0.0, 0.5, 0.0, 0.0, 0.75, 0.0],
+            '49435793F': ['las degeneradas', 130, 4.3, 2.3, 0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 1.5],
+            '15464556T': ['Plancksters', 131, 4.3, 0.3, 3.5, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0],
+            '34632473Q': ['Airborne', 132, 4.1, 3.6, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.0],
+            '71787672A': ['Tensión no tan superficial', 133, 3.6, 0.6, 0.0, 0.5, 0.0, 0.0, 0.0, 2.5, 0.0, 0.0],
+            '03158945X': ['Jouleventus', 134, 3.6, 3.6, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '77860113F': ['Paletos de Joule', 135, 3.55, 3.3, 0.0, 0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '05468130H': ['Proved by Newton', 136, 3.5, 3.0, 0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '46099823A': ['Atómicos Anónimos', 137, 3.5, 0.5, 2.5, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '32732465S': ['Dipolos de fresa', 138, 3.0, 0.0, 1.5, 0.5, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0],
+            '78243684F': ['Racistas de cosenos', 139, 3.0, 0.5, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.5],
+            '49580914K': ['Gaussbusters', 140, 3.0, 0.5, 0.0, 0.5, 0.0, 0.5, 0.0, 0.0, 0.0, 1.5],
+            '48258912J': ['Consejo de sabios', 141, 2.5, 0.5, 0.0, 1.5, 0.0, 0.5, 0.0, 0.0, 0.0, 0.0],
+            '03960611B': ['La neta', 142, 2.5, 0.0, 0.0, 2.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '26295176N': ['Φίσικα', 143, 2.4, 0.3, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.6],
+            '12472164T': ['Sin π-es ni cabeza', 144, 2.4, 2.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '46390518R': ['A quien madruga, Higgs le ayuda', 145, 2.3, 0.8, 1.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '71096223A': ['Lucas 23:34', 146, 2.0, 0.5, 0.5, 0.5, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '45913973Q': ['Equipo 42', 147, 2.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '53900469S': ["True Anomaly's gang", 148, 2.0, 0.0, 0.0, 1.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0],
+            '06608630V': ['UAMigos', 149, 2.0, 0.0, 2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '79464214L': ['Talde Abeldarra', 150, 1.8, 0.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.5],
+            '31920367R': ['Les panoràmiques', 151, 1.65, 0.4, 0.0, 1.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '78599788W': ['Jouleventus FC', 152, 1.6, 0.6, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            'Y5032278F': ['JAKS', 153, 1.55, 0.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.75, 0.0],
+            '73607633C': ['polipotenciales', 154, 1.5, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0],
+            'Y5606182S': ['Teorema del xauarma', 155, 1.5, 1.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '51545831W': ['alcanzables', 156, 1.3, 1.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '15464344H': ['Tesla marinera', 157, 1.3, 0.3, 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '51740145N': ['Chicky Tun Plank-Plank 2: AC contraataca', 158, 1.3, 0.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.0],
+            '51191546D': ['Quarkteto', 159, 1.25, 0.0, 0.0, 1.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '49486885Q': ['El quart harmònic', 160, 1.1, 0.6, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.5, 0.0],
+            '26918192G': ['Los amigos de Lorentz', 161, 1.0, 0.5, 0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '78277961Z': ['Lobotomiz4dos', 162, 0.8, 0.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '48244394P': ['Vectors de Flequillo', 163, 0.8, 0.8, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            'X6745794D': ['The last braincell', 164, 0.6, 0.6, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '29668691W': ['Los protones', 165, 0.5, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '20516147D': ['Fdr nooooo', 166, 0.5, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '03214751H': ['Las Sherlock Ohms', 167, 0.4, 0.4, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '51539150Z': ['pCABRAMIrGOSmaldo', 168, 0.3, 0.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '26630406V': ['E=mc^2 y poco más', 169, 0.3, 0.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '49484323F': ['Big Bang Theory', 170, 0.3, 0.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '48083997J': ['Moleculonas', 171, 0.3, 0.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '51139937N': ['The fearsome foursome', 172, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '09073943Y': ['Los protoncitos', 173, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '48134035A': ['Tritio', 174, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '71989190H': ['Heiseng-beers', 175, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '71182407Y': ['Sherlock ohms', 176, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+            '50504476H': ["Sheldon's Girls", 177, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+        };
 
-        // Function to generate table HTML
-        function generateTable(numbers) {
-            return `
-                <table border="1">
-                    <tr>
-                        <th>Problema</th>
-                        <th>Puntuación</th>
-                    </tr>
-                    <tr>
-                        <td>Problema 1</td>
-                        <td>${numbers[3]}</td>
-                    </tr>
-                    <tr>
-                        <td>Problema 2</td>
-                        <td>${numbers[4]}</td>
-                    </tr>
-                    <tr>
-                        <td>Problema 3</td>
-                        <td>${numbers[5]}</td>
-                    </tr>
-                    <tr>
-                        <td>Problema 4</td>
-                        <td>${numbers[6]}</td>
-                    </tr>
-                    <tr>
-                        <td>Problema 5</td>
-                        <td>${numbers[7]}</td>
-                    </tr>
-                    <tr>
-                        <td>Problema 6</td>
-                        <td>${numbers[8]}</td>
-                    </tr>
-                    <tr>
-                        <td>Problema 7</td>
-                        <td>${numbers[9]}</td>
-                    </tr>
-                    <tr>
-                        <td>Problema 8</td>
-                        <td>${numbers[10]}</td>
-                    </tr>
-                    <tr>
-                        <th>Puntuación total</th>
-                        <th>${numbers[2]}</th>
-                    </tr>
-                    <tr>
-                        <th>Ranking</th>
-                        <th>${numbers[1]}</th>
-                    </tr>
-                </table>
-            `;
-        }
+// Ignora espacios, puntos y guiones, y completa los ceros iniciales del DNI
+function normalizar(dni) {
+    return dni.toUpperCase().replace(/[^A-Z0-9]/g, "")
+              .replace(/^(\d{1,7})([A-Z])$/, (_, n, l) => n.padStart(8, "0") + l);
+}
 
-        function processInput() {
-            const input = document.getElementById("userInput").value.toUpperCase().trim();
+const equipos = new Map(Object.entries(dataValues).map(([dni, fila]) => [normalizar(dni), fila]));
 
-            if (dataValues[input]) {
-                document.getElementById("output").innerHTML = generateTable(dataValues[input]);
-            } else {
-                document.getElementById("output").innerText = "No se encontraron resultados.";
-            }
-        }
-    </script>
+function buscar(dni) {
+    const clave = normalizar(dni);
+    if (equipos.has(clave)) return equipos.get(clave);
+    // Registros guardados sin letra: solo se acepta la letra correcta
+    const m = clave.match(/^(\d{8})([A-Z])$/);
+    if (m && "TRWAGMYFPDXBNJZSQVHLCKE"[m[1] % 23] === m[2]) return equipos.get(m[1]);
+}
+
+function generarResultado([nombre, posicion, total, ...problemas]) {
+    const medalla = ["🥇 ", "🥈 ", "🥉 "][posicion - 1] || "";
+    const filas = problemas.map((p, i) => `
+        <tr><th scope="row">Problema ${i + 1}</th>
+            <td class="barra"><div class="pista"><i style="width:${Math.min(p, 10) * 10}%"></i></div></td>
+            <td class="num">${p}</td></tr>`).join("");
+    return `
+        <div class="tarjeta">
+            <h2>${medalla}${nombre}</h2>
+            <div class="resumen">
+                <div class="dato"><span>Puntuación total</span><b>${total}</b></div>
+                <div class="dato"><span>Ranking</span><b>${posicion}º</b></div>
+            </div>
+            <table>
+                <caption>Puntuación por problema</caption>
+                <thead><tr><th>Problema</th><th></th><th style="text-align:right">Puntos</th></tr></thead>
+                <tbody>${filas}</tbody>
+            </table>
+        </div>`;
+}
+
+document.getElementById("consulta").addEventListener("submit", e => {
+    e.preventDefault();
+    const fila = buscar(document.getElementById("userInput").value);
+    const salida = document.getElementById("output");
+    salida.innerHTML = fila ? generarResultado(fila)
+        : '<div class="tarjeta error">🌿 No se encontraron resultados. Revisa el DNI e inténtalo de nuevo.</div>';
+    salida.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
+for (let i = 0; i < 16; i++) {
+    const luz = document.createElement("div");
+    luz.className = "luz";
+    luz.style.cssText = `left:${Math.random() * 100}%;top:${10 + Math.random() * 85}%;animation-delay:-${Math.random() * 9}s`;
+    document.body.appendChild(luz);
+}
+</script>
 </body>
 </html>
