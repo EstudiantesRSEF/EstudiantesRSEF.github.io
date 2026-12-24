@@ -1,6 +1,6 @@
 - nombre: "Madrid - UCM"
   id: "MadridUCM"
-  img: "/img/delegaciones/DUCM/DeleUCM.jpg"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
   mail: "estudiantesrsef.ucm@gmail.com"
   presidente: "Óscar Naranjo López"
   vicepresidente: "Juan Ignacio Pedretti Álvarez"
@@ -39,12 +39,12 @@
     - nombre_ex: "Silvia Rodríguez del Amo"
     - nombre_ex: "Miguel Carrasco Arango"
     - nombre_ex: "Manuel Porrón Álvarez"
-  logo: "/img/delegaciones/DUNIOVI/logoDUNIOVI_hor.png"
+  logo: "/img/delegaciones/DUNIOVI/Logo/UniOvi.png"
   congelado:
 
 - nombre: "Granada - UGR"
   id: "Granada"
-  img: "/img/delegaciones/DUGR/DeleUGR.JPG"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
   mail: "estudiantesrsef.ugr@ugr.es"
   presidente: "Laura Anguita Barranco"
   vicepresidente: "Adrián Ocaña González"
@@ -66,7 +66,7 @@
 
 - nombre: "Barcelona - UAB"
   id: "BarcelonaUAB"
-  img: "/img/delegaciones/DUAB/DeleUAB.jpg"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
   mail: "estudiantes.rsef@uab.cat"
   presidente: "Roser Jurado Montiel"
   vicepresidente: "Regina Calsapeu Torrontera"
@@ -80,7 +80,7 @@
     - nombre_ex: "David Doblas Hernández"
     - nombre_ex: "Eric Jiménez Zurera"
     - nombre_ex: "Elena Martínez Barceló"
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 - nombre: "Valencia - UV"
@@ -98,7 +98,7 @@
   ex:
     - nombre_ex: "David Camacho Castilla"
     - nombre_ex: "Sonsoles Riscos Martínez"
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 - nombre: "País Vasco - EHU"
@@ -114,12 +114,12 @@
   tw: "https://twitter.com/EstRSEF_EHU"
   ex:
     - nombre_ex: "Leire Zufia Miguel"
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 - nombre: "Sevilla - US"
   id: "SevillaUS"
-  img: "/img/delegaciones/DUS/deleUSampliada.png"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
   mail: "estudiantesrsef.us@gmail.com"
   presidente: "Reyes Vargas Martínez"
   vicepresidente: "Inmaculada Mayorga Fernández"
@@ -132,12 +132,12 @@
   ex:
     - nombre_ex: "José Manuel Mendoza González"
     - nombre_ex: "Inés Mora Caro"
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 - nombre: "Valladolid - UVA"
   id: "ValladolidUVA"
-  img: "/img/delegaciones/DeleUva.jpeg"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
   mail: "estudiantesrsef.uva@gmail.com"
   presidente: "Jaime Cardeñoso Pérez"
   vicepresidente: "Ana Rubio Pastor"
@@ -151,7 +151,7 @@
   ex:
     - nombre_ex: "Víctor Cob Antolín"
     - nombre_ex: "Guillermo Muñoz Hernández"
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 # No la borro por si acaso
@@ -167,7 +167,7 @@
 #  ins: "https://www.instagram.com/estudiantesrsef_uclm/"
 #  tw:
 #  ex:
-#  logo: "/img/banner/logo-banner-estrsef.jpg"
+#  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
 #  congelado:
 
 - nombre: "Murcia - UMU"
@@ -184,14 +184,12 @@
   tw:
   ex:
     - nombre_ex: "Francisco Javier Torroglosa Úbeda"
-    - nombre_ex: "Ángela Mendez García"
-    - nombre_ex: "Tyler Scott Stapleton"
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 - nombre: "La Laguna - ULL"
   id: "LaLagunaULL"
-  img: "/img/delegaciones/DULL/DeleULL.jpg"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
   mail:
   presidente: "María Magdalena Rodríguez"
   vicepresidente: "Diego Herrera Sánchez"
@@ -201,13 +199,12 @@
   ins: "https://www.instagram.com/estudiantesrsef_ull/"
   tw:
   ex:
-      - nombre_ex: "Mar Sánchez Sicilia"
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 - nombre: "Alicante - UA"
   id: "AlicanteUA"
-  img: "/img/logos/gdee-rsef-logo-cuadrado.png"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
   mail: "estudiantesrsef.ua@gmail.com"
   presidente: "Álvaro Serrano Ruiz"
   vicepresidente: "Said Tahmi Hadsaid"
@@ -220,12 +217,12 @@
   tw:
   ex:
     - nombre_ex: "Ernesto Tomás Riera"
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 - nombre: "Baleares - UIB"
   id: "BalearesUIB"
-  img: "/img/delegaciones/DUIB/DeleUIB.jpg"
+  img: "/img/delegaciones/DUIB/UIB2026.jpg"
   mail: "estudiantesrsef.uib@gmail.com"
   presidente: "Irene Prohens Peteracova"
   vicepresidente: "Daniel Nevado Ruano"
@@ -236,15 +233,12 @@
   tw:
   ex:
     - nombre_ex: "Damià Vicens Ramis"
-    - nombre_ex: "Guillem Riera LLinàs"
-    - nombre_ex: "Héctor Torio Mercado"
-    - nombre_ex: "Maria Antònia Boira Lladó"
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/delegaciones/DUIB/Logo/color_barra.png"
   congelado:
 
 - nombre: "Barcelona - UB"
   id: "BarcelonaUB"
-  img: "/img/delegaciones/DUB/DeleUB.jpg"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
   mail: "estudiantesrsef.ub@gmail.com"
   presidente: "Helena Villares Santiago"
   vicepresidente: "Ían Patón Vázquez"
@@ -255,10 +249,7 @@
   tw:
   ex:
     - nombre_ex: "Carla Caro Villanova"
-    - nombre_ex: "Helena Villares Santiago"
-    - nombre_ex: "José Manuel Pérez Zegarra"
-    - nombre_ex: "Pablo Gómez Montañez"
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 - nombre: "Valencia - UPV"
@@ -274,7 +265,7 @@
   tw:
   url: "https://estudiantes.rsef.es/DeleUPV"
   ex:
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/delegaciones/DUPV/Logo/UPV.png"
   congelado:
 
 
@@ -290,13 +281,13 @@
   ins: "https://www.instagram.com/estudiantesrsef_unizar/"
   tw:
   ex:
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 
 - nombre: "Madrid - Nebrija"
   id: "MadridNebrija"
-  img: "/img/logos/gdee-rsef-logo-cuadrado.png"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
   mail: "estudiantesrsef.nebrija@gmail.com"
   presidente: "Andrea Morras Utrero"
   vicepresidente: "Mario Paredes Rodríguez"
@@ -306,10 +297,7 @@
   ins: "https://www.instagram.com/estudiantesrsef_nebrija/"
   tw:
   ex:
-    - nombre_ex: "Sergio Ureta González"
-    - nombre_ex: "Alfonso Miguel Fernández Pérez"
-    - nombre_ex: "Paula Serrano Romero"
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 - nombre: "Madrid - UAM"
@@ -323,14 +311,30 @@
   colaboradores:
     - nombre_col: "Héctor García Palomares"
     - nombre_col: "Eva Marina Mendoza Valladolid"
-    - nombre_col: "Jaime Martínez Remondo"
+    - nombre_col: "Jaime Martín Remondo"
     - nombre_col: "Hugo Marcos Ceballos"
   fundacion: "02/2026"
   ins: "https://www.instagram.com/estudiantesrsef_uam/"
   tw:
   ex:
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/delegaciones/DUAM/Logo/UAM_LADO.png"
   congelado:
+
+- nombre: "Salamanca - USAL"
+  id: "SalamancaUSAL"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
+  mail: "estudiantesrsef.usal@gmail.com"
+  presidente: "Álvaro Montero Mateos"
+  vicepresidente: "Lucía Soánez Martín"
+  secretario: "Adrián Marcos Vázquez"
+  tesorero: "Pedro Calderón Alonso"
+  fundacion: "09/2026"
+  ins: "https://www.instagram.com/estudiantesrsef_usal"
+  tw:
+  ex:
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
+  congelado:
+
 
 
 
