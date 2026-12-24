@@ -1,22 +1,18 @@
 - nombre: "Madrid - UCM"
   id: "MadridUCM"
-  img: "/img/delegaciones/DUCM/DeleUCM.jpg"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
   mail: "estudiantesrsef.ucm@gmail.com"
-  presidente: "Alba Fernández Sánchez"
-  vicepresidente: "Óscar Naranjo López"
+  presidente: "Óscar Naranjo López"
+  vicepresidente: "Juan Ignacio Pedretti Álvarez"
   secretario: "Alicia Iglesias Guerra"
-  tesorero: "Javier Ruiz Morales"
+  tesorero: "Luis Castaño-Justel Vallelado"
   colaboradores:
-    - nombre_col: "Rodrigo Perucho Ferreiro"
-    - nombre_col: "Jaime Pulido Romero"
-    - nombre_col: "Alejandro Pintado Blanco"
-    - nombre_col: "Juan Ignacio Pedretti Álvarez"
-    - nombre_col: "Mikhael Halioua Barreiro"
   fundacion: "07/2019"
   ins: "https://www.instagram.com/estudiantesrsef_ucm/"
   tw: "https://twitter.com/EstRSEF_UCM"
   fb: "https://www.facebook.com/EstudiantesRSEF.UCM/"
   ex:
+    - nombre_ex: "Alba Fernández Sánchez"
     - nombre_ex: "Tristán Ortiz Roset"
     - nombre_ex: "Víctor Álvarez Martínez"
   logo: "/img/delegaciones/DUCM/LogoDUCM.jpeg"
@@ -24,37 +20,36 @@
 
 - nombre: "Oviedo - UniOvi"
   id: "Oviedo"
-  img: "/img/delegaciones/DUNIOVI/DUNIOVI_junta3_avatar.jpg"
+  img: "/img/delegaciones/DUNIOVI/DeleUniOvi26.jpg"
   mail: "estudiantesrsef.uniovi@gmail.com"
-  presidente: "Covadonga Martínez Cueto"
-  vicepresidente: "Sergio Suárez Rodríguez"
+  presidente: "Nilo Muñiz Martínez"
+  vicepresidente: "María Pérez Pérez"
   secretario: "Javier Martínez Martínez"
-  tesorero: "Samuel Rodríguez Díaz"
+  tesorero: "Jorge Flórez Martínez"
   colaboradores:
   - nombre_col: "Alba del Brío Reguero"
-  - nombre_col: "Nilo Muñiz Martínez"
   - nombre_col: "Yago García Fernández"
   - nombre_col: "Jorge Flórez Martínez"
-  - nombre_col: "María Pérez Pérez"
   - nombre_col: "Rafael Lozana García"
   fundacion: "03/2022"
   ins: "https://www.instagram.com/estudiantesrsef_uniovi/"
   tw: "https://twitter.com/estRSEF_UniOvi"
   ex:
+    - nombre_ex: "Covadonga Martínez Cueto"
     - nombre_ex: "Silvia Rodríguez del Amo"
     - nombre_ex: "Miguel Carrasco Arango"
     - nombre_ex: "Manuel Porrón Álvarez"
-  logo: "/img/delegaciones/DUNIOVI/logoDUNIOVI_hor.png"
+  logo: "/img/delegaciones/DUNIOVI/Logo/UniOvi.png"
   congelado:
 
 - nombre: "Granada - UGR"
   id: "Granada"
-  img: "/img/delegaciones/DUGR/DeleUGR.JPG"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
   mail: "estudiantesrsef.ugr@ugr.es"
   presidente: "Laura Anguita Barranco"
   vicepresidente: "Adrián Ocaña González"
-  secretario: "Jorge Luis Jiménez da Silva"
-  tesorero: "Miryam Suárez Delgado"
+  secretario: "Alba Olmedo Castillo"
+  tesorero: "Sabina Zavalisca Sacarenco"
   fundacion: "11/2022"
   ins: "https://www.instagram.com/estudiantesrsef.ugr/"
   tw: "https://twitter.com/estuRSEF_UGR"
@@ -71,37 +66,39 @@
 
 - nombre: "Barcelona - UAB"
   id: "BarcelonaUAB"
-  img: "/img/delegaciones/DUAB/DeleUAB.jpg"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
   mail: "estudiantes.rsef@uab.cat"
-  presidente: "David Doblas Hernández"
-  vicepresidente: "Maia Fuentes Insa"
-  secretario: "Roser Jurado Montiel"
-  tesorero: "Daniel González Galícia"
+  presidente: "Roser Jurado Montiel"
+  vicepresidente: "Regina Calsapeu Torrontera"
+  secretario: "Mireia Rizo Rovira"
+  tesorero: "Miquel Castander Masachs"
   colaboradores:
   fundacion: "06/2023"
   ins: "https://www.instagram.com/estudiantsrsef_uab/"
   tw: "https://twitter.com/EstRSEF_UAB"
   ex:
+    - nombre_ex: "David Doblas Hernández"
     - nombre_ex: "Eric Jiménez Zurera"
     - nombre_ex: "Elena Martínez Barceló"
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 - nombre: "Valencia - UV"
   id: "ValenciaUV"
-  img: "/img/delegaciones/DUV/SeleUV2026.jpg"
+  img: "/img/delegaciones/DUV/DeleUV26.jpg"
   mail: "estudiantesrsef.uv@gmail.com"
-  presidente: "David Camacho Castilla"
-  vicepresidente: "Marta Iniesta Martínez"
-  secretario: "Andrea Ion Trandafir"
-  tesorero: "Mar Ferrer Jiménez"
+  presidente: "Rafael Velázquez Ruiz"
+  vicepresidente: "Ioan Denis Cazacu"
+  secretario: "Pablo Nicolau Monzó"
+  tesorero: "Leonardo García de Luna"
   colaboradores:
   fundacion: "09/2023"
   ins: "https://www.instagram.com/estudiantesrsef_uv/"
   tw: "https://twitter.com/EstRSEF_UV"
   ex:
+    - nombre_ex: "David Camacho Castilla"
     - nombre_ex: "Sonsoles Riscos Martínez"
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 - nombre: "País Vasco - EHU"
@@ -117,15 +114,15 @@
   tw: "https://twitter.com/EstRSEF_EHU"
   ex:
     - nombre_ex: "Leire Zufia Miguel"
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 - nombre: "Sevilla - US"
   id: "SevillaUS"
-  img: "/img/delegaciones/DUS/deleUSampliada.png"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
   mail: "estudiantesrsef.us@gmail.com"
-  presidente: "José Manuel Mendoza González"
-  vicepresidente: "Reyes Vargas Martínez"
+  presidente: "Reyes Vargas Martínez"
+  vicepresidente: "Inmaculada Mayorga Fernández"
   secretario: "Jesús Ruiz Campano"
   tesorero: "Carmen María Cruz Moreno"
   colaboradores:
@@ -133,27 +130,28 @@
   ins: "https://www.instagram.com/estudiantesrsef_us/"
   tw: "https://x.com/EstRSEF_US"
   ex:
+    - nombre_ex: "José Manuel Mendoza González"
     - nombre_ex: "Inés Mora Caro"
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 - nombre: "Valladolid - UVA"
   id: "ValladolidUVA"
-  img: "/img/delegaciones/DeleUva.jpeg"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
   mail: "estudiantesrsef.uva@gmail.com"
-  presidente: "Víctor Cob Antolín"
-  vicepresidente: "Javier Gómez de Tejada Sanz"
-  secretario: "María Velasco Hernández"
-  tesorero: "Javier Hernández Blanco"
+  presidente: "Jaime Cardeñoso Pérez"
+  vicepresidente: "Ana Rubio Pastor"
+  secretario: "Juan de Frutos Jiménez"
+  tesorero: "Sara Abadía Varela"
   colaboradores:
-  - nombre_col: "Juan de Frutos Jiménez"
   - nombre_col: "David Ramos Revilla"
   fundacion: "09/2024"
   ins: "https://www.instagram.com/estudiantesrsef_uva/"
   tw: "https://x.com/estuRSEF_UVA"
   ex:
+    - nombre_ex: "Víctor Cob Antolín"
     - nombre_ex: "Guillermo Muñoz Hernández"
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 # No la borro por si acaso
@@ -169,46 +167,47 @@
 #  ins: "https://www.instagram.com/estudiantesrsef_uclm/"
 #  tw:
 #  ex:
-#  logo: "/img/banner/logo-banner-estrsef.jpg"
+#  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
 #  congelado:
 
 - nombre: "Murcia - UMU"
   id: "MurciaUMU"
-  img: "/img/delegaciones/DUMU/DeleUMU.jpeg"
+  img: "/img/delegaciones/DUMU/DeleUMU26.png"
   mail: "estudiantesrsef.um@gmail.com"
-  presidente: "Francisco Javier Torroglosa Úbeda"
-  vicepresidente: "Sergio Mulero Moreno"
-  secretario: "Ángela Mendez García"
-  tesorero: "Tyler Scott Stapleton"
+  presidente: "Sergio Mulero Moreno"
+  vicepresidente: "Illias Bastour Bahaoui"
+  secretario: "Juan Alfonso Albacete Cerón"
+  tesorero: "Juan Francisco Muñóz García"
   colaboradores:
   fundacion: "12/2024"
   ins: "https://www.instagram.com/estudiantesrsef_umu/"
   tw:
   ex:
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+    - nombre_ex: "Francisco Javier Torroglosa Úbeda"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 - nombre: "La Laguna - ULL"
   id: "LaLagunaULL"
-  img: "/img/delegaciones/DULL/DeleULL.jpg"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
   mail:
   presidente: "María Magdalena Rodríguez"
-  vicepresidente: "Miguel Roldán Rodríguez"
-  secretario: "Mar Sánchez Sicilia"
+  vicepresidente: "Diego Herrera Sánchez"
+  secretario: "Miguel Roldán Rodríguez"
   tesorero: "Judit Álvarez Fernández"
   fundacion: "12/2024"
   ins: "https://www.instagram.com/estudiantesrsef_ull/"
   tw:
   ex:
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 - nombre: "Alicante - UA"
   id: "AlicanteUA"
-  img: "/img/logos/gdee-rsef-logo-cuadrado.png"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
   mail: "estudiantesrsef.ua@gmail.com"
   presidente: "Álvaro Serrano Ruiz"
-  vicepresidente: "Said Tahmi"
+  vicepresidente: "Said Tahmi Hadsaid"
   secretario: "José García Vicente"
   tesorero: "Pablo Sorribes Córcoles"
   colaboradores:
@@ -218,43 +217,44 @@
   tw:
   ex:
     - nombre_ex: "Ernesto Tomás Riera"
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 - nombre: "Baleares - UIB"
   id: "BalearesUIB"
-  img: "/img/delegaciones/DUIB/DeleUIB.jpg"
+  img: "/img/delegaciones/DUIB/UIB2026.jpg"
   mail: "estudiantesrsef.uib@gmail.com"
   presidente: "Irene Prohens Peteracova"
-  vicepresidente: "Guillem Riera LLinàs"
-  secretario: "Héctor Torio Mercado"
-  tesorero: "Maria Antònia Boira Lladó"
+  vicepresidente: "Daniel Nevado Ruano"
+  secretario: "Eric Toulmin Monserrat"
+  tesorero: "Carla Frontera Gomila"
   fundacion: "12/2024"
   ins: "https://www.instagram.com/estudiantesrsef_uib/"
   tw:
   ex:
     - nombre_ex: "Damià Vicens Ramis"
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/delegaciones/DUIB/Logo/color_barra.png"
   congelado:
 
 - nombre: "Barcelona - UB"
   id: "BarcelonaUB"
-  img: "/img/delegaciones/DUB/DeleUB.jpg"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
   mail: "estudiantesrsef.ub@gmail.com"
-  presidente: "Carla Caro Villanova"
-  vicepresidente: "Helena Villares Santiago"
-  secretario: "José Manuel Pérez Zegarra"
-  tesorero: "Pablo Gómez Montañez"
+  presidente: "Helena Villares Santiago"
+  vicepresidente: "Ían Patón Vázquez"
+  secretario: "Judith García Cardoso"
+  tesorero: "Rubén Giménez Cáceres"
   fundacion: "06/2025"
   ins:
   tw:
   ex:
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+    - nombre_ex: "Carla Caro Villanova"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 - nombre: "Valencia - UPV"
   id: "ValenciaUPV"
-  img: "/img/delegaciones/DUPV/Dele-Upv-Val.jpg"
+  img: "/img/delegaciones/DUPV/DeleUPV26.jpg"
   mail: "g.estudiantesrsef.upv@gmail.com"
   presidente: "Lucas Miguel Conde Flores"
   vicepresidente: "Belén Carreres Chulilla"
@@ -265,7 +265,7 @@
   tw:
   url: "https://estudiantes.rsef.es/DeleUPV"
   ex:
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/delegaciones/DUPV/Logo/UPV.png"
   congelado:
 
 
@@ -281,28 +281,28 @@
   ins: "https://www.instagram.com/estudiantesrsef_unizar/"
   tw:
   ex:
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 
 - nombre: "Madrid - Nebrija"
   id: "MadridNebrija"
-  img: "/img/logos/gdee-rsef-logo-cuadrado.png"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
   mail: "estudiantesrsef.nebrija@gmail.com"
   presidente: "Andrea Morras Utrero"
-  vicepresidente: "Sergio Ureta González"
-  secretario: "Alfonso Miguel Fernández Pérez"
-  tesorero: "Paula Serrano Romero"
+  vicepresidente: "Mario Paredes Rodríguez"
+  secretario: "David Wang"
+  tesorero: "Alba Lasso Correa"
   fundacion: "12/2025"
   ins: "https://www.instagram.com/estudiantesrsef_nebrija/"
   tw:
   ex:
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
 - nombre: "Madrid - UAM"
   id: "MadridUAM"
-  img: "/img/delegaciones/DUAM/Dele_UAM.jpg"
+  img: "/img/delegaciones/DUAM/DeleUAM26.jpeg"
   mail: "estudiantesrsef.uam@gmail.com"
   presidente: "Lucas Gallego Lomo"
   vicepresidente: "Andrés García Martínez"
@@ -317,8 +317,24 @@
   ins: "https://www.instagram.com/estudiantesrsef_uam/"
   tw:
   ex:
-  logo: "/img/banner/logo-banner-estrsef.jpg"
+  logo: "/img/delegaciones/DUAM/Logo/UAM_LADO.png"
   congelado:
+
+- nombre: "Salamanca - USAL"
+  id: "SalamancaUSAL"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
+  mail: "estudiantesrsef.usal@gmail.com"
+  presidente: "Álvaro Montero Mateos"
+  vicepresidente: "Lucía Soánez Martín"
+  secretario: "Adrián Marcos Vázquez"
+  tesorero: "Pedro Calderón Alonso"
+  fundacion: "09/2026"
+  ins: "https://www.instagram.com/estudiantesrsef_usal"
+  tw:
+  ex:
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
+  congelado:
+
 
 
 
