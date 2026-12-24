@@ -335,7 +335,20 @@
   logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
   congelado:
 
-
+- nombre: "Santiago de Compostela - USC"
+  id: "SantiagoUSC"
+  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
+  mail: 
+  presidente: "David García González"
+  vicepresidente: "Álvaro Iturbe Jabaloyes"
+  secretario: "Lorena Rodríguez Lamas"
+  tesorero: "Lucas Dacuña Ríos"
+  fundacion: "09/2026"
+  ins: "https://www.instagram.com/estudiantesrsef_usc/"
+  tw:
+  ex:
+  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
+  congelado:
 
 
 

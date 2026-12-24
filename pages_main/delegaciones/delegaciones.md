@@ -25,21 +25,25 @@ Descubre con este vídeo todo lo que nuestras Delegaciones pueden ofrecerte:
 
 El Grupo de Estudiantes de la RSEF cuenta por el momento con {{ n }} Delegaciones en:
 
-<ul id="presidenti_LC" class="collection">
+<ul id="presidenti_LC" class="collection delegations-grid">
     {% for item in site.data.LC %}
         {% unless item.congelado %}
-                <a href="#{{item.id}}" class="modal-trigger" style="color: rgba(0, 0, 0, 0.87)">
-                <li class="collection-item avatar  waves-effect waves-light" id="{{ item.nombre }}">
-                    <div class="tertiary-content">
+                <li class="collection-item avatar waves-effect waves-light delegation-card" id="{{ item.nombre }}">
+                    <a href="#{{item.id}}" class="modal-trigger delegation-photo" aria-label="Ver información de la Delegación de {{ item.nombre }}">
+                        {% assign image = "/img/presidenti/vuoto.png" %}
+                        {% unless item.img == "" %}
+                            {% assign image = item.img %}
+                        {% endunless %}
+                        <img src="{{ image }}" alt="Delegación de {{ item.nombre }}" {% if item.id == "MadridUAM" %}data-uam-photo{% endif %}>
+                    </a>
+                    <div class="delegation-logo tertiary-content">
                         <img src="{{ item.logo }}">
                     </div>
-                    {% assign image = "/img/presidenti/vuoto.png" %}
-                    {% unless item.img == "" %}
-                        {% assign image = item.img %}
-                    {% endunless %}
-                    <img src="{{ item.img }}" alt="" class="circle" style="object-fit: cover; width: 96px; height: 96px;" {% if item.id == "MadridUAM" %}data-uam-photo{% endif %}>
-                    Delegación de <b> {{ item.nombre }} </b>
-                    <p>
+                    <div class="delegation-content">
+                    <a href="#{{item.id}}" class="modal-trigger delegation-name" style="color: rgba(0, 0, 0, 0.87)">
+                        Delegación de <b>{{ item.nombre }}</b>
+                    </a>
+                    <p class="delegation-details">
                         {% if item.presidente != nil %}
                         Presidenta/e: {{ item.presidente }}
                         {% endif %}
@@ -54,7 +58,7 @@ El Grupo de Estudiantes de la RSEF cuenta por el momento con {{ n }} Delegacione
                                {% endfor %}
                         {% endif %}         
                     </p>
-                    <br>
+                    <div class="delegation-links">
                     {% if item.ins != nil %}    
                     <a href="{{ item.ins }}" target="_blank" title="Página Instagram">
                         <i class="fa fa-lg fa-instagram" aria-hidden="true"></i>
@@ -83,8 +87,9 @@ El Grupo de Estudiantes de la RSEF cuenta por el momento con {{ n }} Delegacione
                     <a href="mailto:{{ item.mail }};" title="Email Delegación">
                         <i class="fa fa-lg fa-envelope"></i>
                     </a>
+                    </div>
+                    </div>
                 </li>
-                </a>    
         {% endunless %}
     {% endfor %}
 </ul>
@@ -116,8 +121,8 @@ Consulta [esta página](/nueva-delegacion/) para informarte del proceso. Para cu
     <div class="section" style="padding-left: 30px; padding-right: 30px;">
       <div class="row">
         <div class="col s12 m6 l6">
-          <div class="row center">
-        <img src="{{ item.img }}" width="80%" {% if item.id == "MadridUAM" %}data-uam-photo{% endif %}>
+          <div class="row center delegation-modal-photo">
+        <img src="{{ item.img }}" alt="Delegación de {{ item.nombre }}" {% if item.id == "MadridUAM" %}data-uam-photo{% endif %}>
           </div>
         </div>
         <div class="col s12 m6 l6">        
@@ -176,6 +181,168 @@ Consulta [esta página](/nueva-delegacion/) para informarte del proceso. Para cu
 {% endfor %}
 
 <style>
+    #presidenti_LC.delegations-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin: 24px 0;
+        border: 0;
+        overflow: visible;
+        background: transparent;
+    }
+
+    #presidenti_LC .delegation-card {
+        display: grid;
+        grid-template-columns: 260px minmax(0, 1fr);
+        height: 200px;
+        min-height: 200px;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 8px 24px rgba(27, 39, 51, 0.08);
+        transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    #presidenti_LC .delegation-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(86, 55, 118, 0.28);
+        box-shadow: 0 14px 32px rgba(27, 39, 51, 0.14);
+    }
+
+    #presidenti_LC .delegation-photo {
+        display: block;
+        width: 260px;
+        height: 200px;
+        overflow: hidden;
+        background: #f1f3f5;
+    }
+
+    #presidenti_LC .delegation-photo img,
+    #presidenti_LC .delegation-photo img.circle {
+        position: static;
+        display: block;
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 0;
+    }
+
+    #presidenti_LC .delegation-content {
+        min-width: 0;
+        padding: 18px 100px 16px 20px;
+    }
+
+    #presidenti_LC .delegation-name {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 1.08rem;
+        line-height: 1.35;
+    }
+
+    #presidenti_LC .delegation-details {
+        margin: 0;
+        color: #4b5563;
+        line-height: 1.55;
+        font-size: 0.92rem;
+    }
+
+    #presidenti_LC .delegation-logo {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        width: 84px;
+        height: 84px;
+        float: none;
+        max-width: none;
+    }
+
+    #presidenti_LC .delegation-logo img {
+        display: block;
+        width: 84px;
+        height: 84px;
+        max-width: 84px;
+        max-height: 84px;
+        object-fit: contain;
+    }
+
+    #presidenti_LC .delegation-links {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 12px;
+    }
+
+    #presidenti_LC .delegation-links a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: #f3f1f6;
+        transition: background 160ms ease, transform 160ms ease;
+    }
+
+    #presidenti_LC .delegation-links a:hover {
+        background: #ebe5f2;
+        transform: translateY(-1px);
+    }
+
+    @media (max-width: 800px) {
+        #presidenti_LC.delegations-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 520px) {
+        #presidenti_LC .delegation-card {
+            grid-template-columns: 112px minmax(0, 1fr);
+            height: 168px;
+            min-height: 168px;
+        }
+
+        #presidenti_LC .delegation-photo,
+        #presidenti_LC .delegation-photo img,
+        #presidenti_LC .delegation-photo img.circle {
+            width: 112px;
+            height: 168px;
+            min-height: 168px;
+        }
+
+        #presidenti_LC .delegation-content {
+            padding: 14px 14px 12px 16px;
+        }
+
+        #presidenti_LC .delegation-logo {
+            display: none;
+        }
+    }
+
+    .delegation-modal-photo {
+        height: 360px;
+        margin: 0;
+        overflow: hidden;
+        border-radius: 14px;
+        background: #f1f3f5;
+    }
+
+    .delegation-modal-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    @media (max-width: 600px) {
+        .delegation-modal-photo {
+            height: 260px;
+        }
+    }
+
     .uam-clown {
         width: min(22rem, calc(100% - 2rem));
         border: 0;
