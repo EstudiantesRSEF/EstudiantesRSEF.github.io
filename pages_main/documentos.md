@@ -20,9 +20,9 @@ Los Estatutos constituyen el documento fundamental de la Real Sociedad Española
 
 <div class="collection">
   <a href="https://rsef.es/wp-content/uploads/2025/07/EstatutosRSEF_julio2022.pdf"  class="collection-item">Estatutos de la RSEF</a>
-  <a href="https://rsef.es/wp-content/uploads/2025/07/ReglamentoSLnov2015.pdf"  class="collection-item">Reglamento General Grupos Especializados RSEF</a>  
-  <a href="https://rsef.es/wp-content/uploads/2025/09/ReglamentoGEsDivisionesRSEF-1.pdf"  class="collection-item">Reglamento Específico del GdeE</a>
-  <a href="https://drive.google.com/file/d/1AIN2syzqid1WzcaXWM-G-FKRCpEbdmxw/view"  class="collection-item">Reglamento de las Delegaciones del GdeE</a>
+  <a href="https://rsef.es/wp-content/uploads/2025/09/ReglamentoGEsDivisionesRSEF-1.pdf"  class="collection-item">Reglamento General Grupos Especializados RSEF</a>  
+  <a href="https://drive.google.com/file/d/19KG4V3NC39hVT9YZkyXMZYt5r7BUOPMt/view?usp=drive_link"  class="collection-item">Reglamento Específico del GdeE</a>
+  <a href="https://drive.google.com/file/d/1I_RtYRG_uUl72w5Ffg97A7KUAXW9M-C2/view?usp=drive_link"  class="collection-item">Reglamento de las Delegaciones del GdeE</a>
 </div>
 
 <!-- ## Registro de reuniones

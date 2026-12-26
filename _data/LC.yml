@@ -15,7 +15,7 @@
     - nombre_ex: "Alba Fernández Sánchez"
     - nombre_ex: "Tristán Ortiz Roset"
     - nombre_ex: "Víctor Álvarez Martínez"
-  logo: "/img/delegaciones/DUCM/LogoDUCM.jpeg"
+  logo: "/img/delegaciones/DUCM/UCM.png"
   congelado:
 
 - nombre: "Oviedo - UniOvi"
@@ -54,9 +54,6 @@
   ins: "https://www.instagram.com/estudiantesrsef.ugr/"
   tw: "https://twitter.com/estuRSEF_UGR"
   colaboradores:
-    - nombre_col: "Cristina Sánchez Caldelas"
-    - nombre_col: "Enrique Rodríguez Ramos"
-    - nombre_col: "Andrés Estudillo Arce"
   ex:
     - nombre_ex: "Ramón Moreno Salamanca"
     - nombre_ex: "Carlos Martínez Morales"
@@ -322,7 +319,7 @@
 
 - nombre: "Salamanca - USAL"
   id: "SalamancaUSAL"
-  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
+  img: "/img/delegaciones/DUSAL/Foto_Dele_USAL.png"
   mail: "estudiantesrsef.usal@gmail.com"
   presidente: "Álvaro Montero Mateos"
   vicepresidente: "Lucía Soánez Martín"
@@ -332,13 +329,13 @@
   ins: "https://www.instagram.com/estudiantesrsef_usal"
   tw:
   ex:
-  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
+  logo: "/img/delegaciones/DUSAL/Logo_USal_GdeE_RSEF.png"
   congelado:
 
 - nombre: "Santiago de Compostela - USC"
   id: "SantiagoUSC"
-  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
-  mail: 
+  img: "/img/delegaciones/DUSC/Foto_Dele_USC.png"
+  mail: "delegacionrsef.santiago@usc.gal"
   presidente: "David García González"
   vicepresidente: "Álvaro Iturbe Jabaloyes"
   secretario: "Lorena Rodríguez Lamas"
@@ -347,7 +344,7 @@
   ins: "https://www.instagram.com/estudiantesrsef_usc/"
   tw:
   ex:
-  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
+  logo: "/img/delegaciones/DUSC/Logo_USC_GdeE_RSEF.png"
   congelado:
 
 

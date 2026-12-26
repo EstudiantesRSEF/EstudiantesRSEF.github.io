@@ -12,7 +12,9 @@ En esta página podrás encontrar información sobre qué son, dónde están y c
 
 Descubre con este vídeo todo lo que nuestras Delegaciones pueden ofrecerte:
 
-<center><iframe width="700" height="394" src="https://www.youtube.com/embed/hm7Ur7Jxh_0?rel=0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></center>
+<div class="delegation-video">
+    <iframe src="https://www.youtube.com/embed/hm7Ur7Jxh_0?rel=0" title="Vídeo sobre las Delegaciones" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+</div>
 
 ## ¿Dónde están?
 
@@ -116,9 +118,9 @@ Consulta [esta página](/nueva-delegacion/) para informarte del proceso. Para cu
 {% for item in site.data.LC %}
 {% unless item.congelado %}
 
-<div id="{{item.id}}" class="modal">
+<div id="{{item.id}}" class="modal delegation-modal">
   <div class="modal-content">
-    <div class="section" style="padding-left: 30px; padding-right: 30px;">
+    <div class="section delegation-modal-section">
       <div class="row">
         <div class="col s12 m6 l6">
           <div class="row center delegation-modal-photo">
@@ -126,7 +128,7 @@ Consulta [esta página](/nueva-delegacion/) para informarte del proceso. Para cu
           </div>
         </div>
         <div class="col s12 m6 l6">        
-          <div class="row center" style="padding-top: 40px;">
+          <div class="row center delegation-modal-details">
             <h1 class="justify">{{ item.nombre }}</h1>
                  <h5 class="justify"> Desde {{ item.fundacion }}</h5>
         <h5>Equipo</h5>
@@ -181,6 +183,21 @@ Consulta [esta página](/nueva-delegacion/) para informarte del proceso. Para cu
 {% endfor %}
 
 <style>
+    .delegation-video {
+        position: relative;
+        width: min(100%, 700px);
+        aspect-ratio: 16 / 9;
+        margin: 0 auto 24px;
+    }
+
+    .delegation-video iframe {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
     #presidenti_LC.delegations-grid {
         display: grid;
         grid-template-columns: 1fr;
@@ -192,6 +209,7 @@ Consulta [esta página](/nueva-delegacion/) para informarte del proceso. Para cu
     }
 
     #presidenti_LC .delegation-card {
+        position: relative;
         display: grid;
         grid-template-columns: 260px minmax(0, 1fr);
         height: 200px;
@@ -206,6 +224,12 @@ Consulta [esta página](/nueva-delegacion/) para informarte del proceso. Para cu
         transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
     }
 
+    #presidenti_LC .delegation-name::after {
+        position: absolute;
+        inset: 0;
+        content: "";
+    }
+
     #presidenti_LC .delegation-card:hover {
         transform: translateY(-3px);
         border-color: rgba(86, 55, 118, 0.28);
@@ -213,6 +237,8 @@ Consulta [esta página](/nueva-delegacion/) para informarte del proceso. Para cu
     }
 
     #presidenti_LC .delegation-photo {
+        position: relative;
+        z-index: 1;
         display: block;
         width: 260px;
         height: 200px;
@@ -277,6 +303,8 @@ Consulta [esta página](/nueva-delegacion/) para informarte del proceso. Para cu
     }
 
     #presidenti_LC .delegation-links a {
+        position: relative;
+        z-index: 1;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -331,15 +359,43 @@ Consulta [esta página](/nueva-delegacion/) para informarte del proceso. Para cu
     }
 
     .delegation-modal-photo img {
+        display: block;
         width: 100%;
         height: 100%;
         object-fit: cover;
         object-position: center;
     }
 
+    .delegation-modal-section {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .delegation-modal-details {
+        padding-top: 24px;
+    }
+
     @media (max-width: 600px) {
+        .delegation-modal {
+            width: calc(100% - 24px) !important;
+            max-height: calc(100vh - 24px);
+        }
+
+        .delegation-modal .modal-content {
+            padding: 16px;
+        }
+
+        .delegation-modal .row > .col {
+            flex: 0 0 100%;
+            width: 100%;
+        }
+
         .delegation-modal-photo {
-            height: 260px;
+            height: clamp(180px, 55vw, 280px);
+        }
+
+        .delegation-modal-details {
+            padding-top: 8px;
         }
     }
 
