@@ -235,18 +235,18 @@
 
 - nombre: "Barcelona - UB"
   id: "BarcelonaUB"
-  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
+  img: "/img/delegaciones/DUB/DeleUB_26-27.jpeg"
   mail: "estudiantesrsef.ub@gmail.com"
   presidente: "Helena Villares Santiago"
   vicepresidente: "Ían Patón Vázquez"
   secretario: "Judith García Cardoso"
   tesorero: "Rubén Giménez Cáceres"
   fundacion: "06/2025"
-  ins:
+  ins: "https://www.instagram.com/estudiantsrsef_ub/"
   tw:
   ex:
     - nombre_ex: "Carla Caro Villanova"
-  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
+  logo: "/img/delegaciones/DUB/Logo/UB_CIRCULO.png"
   congelado:
 
 - nombre: "Valencia - UPV"
