@@ -299,7 +299,7 @@
 
 - nombre: "Madrid - UAM"
   id: "MadridUAM"
-  img: "/img/delegaciones/DUAM/DeleUAM26.jpeg"
+  img: "/img/delegaciones/DUAM/DeleUAM_26-27.jpeg"
   mail: "estudiantesrsef.uam@gmail.com"
   presidente: "Lucas Gallego Lomo"
   vicepresidente: "Andrés García Martínez"
@@ -334,7 +334,7 @@
 
 - nombre: "Santiago de Compostela - USC"
   id: "SantiagoUSC"
-  img: "/img/delegaciones/DUSC/Foto_Dele_USC.png"
+  img: "/img/delegaciones/DUSC/DeleUSC_26-27.png"
   mail: "delegacionrsef.santiago@usc.gal"
   presidente: "David García González"
   vicepresidente: "Álvaro Iturbe Jabaloyes"
@@ -344,7 +344,7 @@
   ins: "https://www.instagram.com/estudiantesrsef_usc/"
   tw:
   ex:
-  logo: "/img/delegaciones/DUSC/Logo_USC_GdeE_RSEF.png"
+  logo: "/img/delegaciones/DUSC/Logo/USC_CIRCULO.png"
   congelado:
 
 
