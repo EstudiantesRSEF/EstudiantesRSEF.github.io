@@ -201,7 +201,7 @@
 
 - nombre: "Alicante - UA"
   id: "AlicanteUA"
-  img: "/img/Logo-GdeE/logo-fondo-cuadrado.png"
+  img: "/img/delegaciones/DUA/DeleUA_26-27.jpg"
   mail: "estudiantesrsef.ua@gmail.com"
   presidente: "Álvaro Serrano Ruiz"
   vicepresidente: "Said Tahmi Hadsaid"
@@ -214,7 +214,7 @@
   tw:
   ex:
     - nombre_ex: "Ernesto Tomás Riera"
-  logo: "/img/Logo-GdeE/logo_gdee_DEFINITIVO_LETRAS_4_LINEAS.png"
+  logo: "/img/delegaciones/DUA/Logo/UA.png"
   congelado:
 
 - nombre: "Baleares - UIB"
